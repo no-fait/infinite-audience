@@ -46,6 +46,17 @@ jobs:
               echo "version=$VER"
               echo "title=Infinite Audience Identity Resolution & Enrichment $VER"
             } >> "$GITHUB_OUTPUT"
+          elif [[ "$TAG" == origen-* ]]; then
+            if [[ ! "$TAG" =~ ^origen-v[0-9]+(\.[0-9]+)+$ ]]; then
+              echo "::error::Origen release tags must use origen-v<version>, for example origen-v1.0."
+              exit 1
+            fi
+            VER="${TAG#origen-}"
+            {
+              echo "origen=true"
+              echo "version=$VER"
+              echo "title=Origen by Infinite Audience $VER"
+            } >> "$GITHUB_OUTPUT"
           elif [[ "$TAG" =~ ^iag- ]]; then
             VER="${TAG#iag-}"
             echo "title=Infinite Audience Graph $VER" >> "$GITHUB_OUTPUT"
@@ -68,6 +79,20 @@ jobs:
           PRODUCT_DIR=products/infinite-audience-identity-resolution
           python3 "$PRODUCT_DIR/verify-identity-release.py" "$PRODUCT_DIR" --tag "$TAG"
 
+      - name: Checkout Origen Release Tag
+        if: steps.release_meta.outputs.origen == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ steps.release_meta.outputs.tag }}
+
+      - name: Verify Pinned Origen Release Bundle
+        if: steps.release_meta.outputs.origen == 'true'
+        env:
+          TAG: ${{ steps.release_meta.outputs.tag }}
+        run: |
+          PRODUCT_DIR=products/origen
+          python3 "$PRODUCT_DIR/verify-origen-release.py" "$PRODUCT_DIR" --tag "$TAG"
+
       - name: Generate Finn Bot Token (if App configured)
         id: finn_token
         uses: actions/create-github-app-token@v1
@@ -77,7 +102,7 @@ jobs:
           private-key: ${{ secrets.FINN_PRIVATE_KEY }}
 
       - name: Publish GitHub Release
-        if: steps.release_meta.outputs.identity != 'true'
+        if: steps.release_meta.outputs.identity != 'true' && steps.release_meta.outputs.origen != 'true'
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.release_meta.outputs.tag }}
@@ -106,5 +131,24 @@ jobs:
             products/infinite-audience-identity-resolution/SPECIFICATION.md
             products/infinite-audience-identity-resolution/resolution_input_contract_${{ steps.release_meta.outputs.version }}.json
             products/infinite-audience-identity-resolution/resolution_match_taxonomy_${{ steps.release_meta.outputs.version }}.json
+        env:
+          GITHUB_TOKEN: ${{ steps.finn_token.outputs.token || secrets.GITHUB_TOKEN }}
+
+      - name: Create Origen Release Draft
+        if: steps.release_meta.outputs.origen == 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.release_meta.outputs.tag }}
+          name: ${{ steps.release_meta.outputs.title }}
+          draft: true
+          prerelease: false
+          generate_release_notes: false
+          body_path: products/origen/releases/${{ steps.release_meta.outputs.tag }}.md
+          fail_on_unmatched_files: true
+          files: |
+            products/origen/release-manifest.json
+            products/origen/SPECIFICATION.md
+            products/origen/origen_contract_${{ steps.release_meta.outputs.version }}.json
+            products/origen/origen_taxonomy_${{ steps.release_meta.outputs.version }}.json
         env:
           GITHUB_TOKEN: ${{ steps.finn_token.outputs.token || secrets.GITHUB_TOKEN }}

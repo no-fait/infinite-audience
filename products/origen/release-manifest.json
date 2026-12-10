@@ -1,0 +1,12 @@
+{
+  "version": "1.0",
+  "source_repository": "no-fait/data-products",
+  "source_revision": "79942eff22fd1fe7962889dac434927232ef27b9",
+  "files": {
+    "SPECIFICATION.md": "5ee7f080d02fb73ba7207c8d614a06be14c0c58d7aebbc5b4eda14e893be2692",
+    "origen_contract_v1.0.json": "368a4775a9acd9bcf0cc2d70a34287f1ec3076316e67fd3701982d638a2d528f",
+    "origen_taxonomy_v1.0.json": "fa1df0358c2f599f3bf54832a50a08fd077311b033a915b5ba1d7503e57b92c2",
+    "releases/origen-v1.0.md": "b725589cf5fd1fb10cbbc511f4bf289481e677e84689a88173198bbafe31bc5b",
+    "verify-origen-release.py": "2d311d38af8f155a875b929fd65b8aca2f7b71a2da5f3edead5db9f94b02ce6e"
+  }
+}

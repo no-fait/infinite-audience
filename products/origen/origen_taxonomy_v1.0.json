@@ -1,0 +1,875 @@
+{
+  "version": "1.0",
+  "summary": {
+    "macro_cultural_groups": 15,
+    "commercial_cultural_affinities": 115,
+    "engine_total_origins": 148,
+    "commercial_languages": 43,
+    "engine_modeled_languages": 66,
+    "delivery_surfaces": [
+      "Bulk File Batch via API",
+      "MCP Server & AI Agents"
+    ],
+    "privacy_safe_neighborhood_modes": [
+      "ZIP+4",
+      "Census Block Group"
+    ]
+  },
+  "macro_groups": [
+    {
+      "id": "macro-british-anglo-celtic",
+      "group_number": 1,
+      "title": "British Isles & Anglo-Celtic",
+      "affinity_count": 5,
+      "affinities": [
+        {
+          "name": "English",
+          "country": "United Kingdom",
+          "country_code": "GB-ENG",
+          "primary_language": "English"
+        },
+        {
+          "name": "Irish",
+          "country": "Ireland",
+          "country_code": "IE",
+          "primary_language": "English"
+        },
+        {
+          "name": "Scottish",
+          "country": "United Kingdom",
+          "country_code": "GB-SCT",
+          "primary_language": "English"
+        },
+        {
+          "name": "American",
+          "country": "United States",
+          "country_code": "US",
+          "primary_language": "English"
+        },
+        {
+          "name": "Welsh",
+          "country": "United Kingdom",
+          "country_code": "GB-WLS",
+          "primary_language": "English"
+        }
+      ]
+    },
+    {
+      "id": "macro-western-alpine-europe",
+      "group_number": 2,
+      "title": "Western & Alpine Europe",
+      "affinity_count": 8,
+      "affinities": [
+        {
+          "name": "German",
+          "country": "Germany",
+          "country_code": "DE",
+          "primary_language": "German"
+        },
+        {
+          "name": "French",
+          "country": "France",
+          "country_code": "FR",
+          "primary_language": "French"
+        },
+        {
+          "name": "French Canadian",
+          "country": "Canada",
+          "country_code": "CA-QC",
+          "primary_language": "French"
+        },
+        {
+          "name": "Cajun",
+          "country": "United States",
+          "country_code": "US-LA",
+          "primary_language": "French"
+        },
+        {
+          "name": "Dutch",
+          "country": "Netherlands",
+          "country_code": "NL",
+          "primary_language": "Dutch"
+        },
+        {
+          "name": "Swiss",
+          "country": "Switzerland",
+          "country_code": "CH",
+          "primary_language": "German"
+        },
+        {
+          "name": "Belgian",
+          "country": "Belgium",
+          "country_code": "BE",
+          "primary_language": "Dutch"
+        },
+        {
+          "name": "Pennsylvania German",
+          "country": "United States",
+          "country_code": "US",
+          "primary_language": "German"
+        }
+      ]
+    },
+    {
+      "id": "macro-nordic-scandinavian",
+      "group_number": 3,
+      "title": "Nordic & Scandinavian",
+      "affinity_count": 6,
+      "affinities": [
+        {
+          "name": "Norwegian",
+          "country": "Norway",
+          "country_code": "NO",
+          "primary_language": "Norwegian"
+        },
+        {
+          "name": "Swedish",
+          "country": "Sweden",
+          "country_code": "SE",
+          "primary_language": "Swedish"
+        },
+        {
+          "name": "Danish",
+          "country": "Denmark",
+          "country_code": "DK",
+          "primary_language": "Danish"
+        },
+        {
+          "name": "Finnish",
+          "country": "Finland",
+          "country_code": "FI",
+          "primary_language": "Finnish"
+        },
+        {
+          "name": "Icelandic",
+          "country": "Iceland",
+          "country_code": "IS",
+          "primary_language": "Icelandic"
+        },
+        {
+          "name": "Scandinavian",
+          "country": "Nordic Region",
+          "country_code": "NORDIC",
+          "primary_language": "English"
+        }
+      ]
+    },
+    {
+      "id": "macro-southern-mediterranean-europe",
+      "group_number": 4,
+      "title": "Southern & Mediterranean Europe",
+      "affinity_count": 4,
+      "affinities": [
+        {
+          "name": "Italian",
+          "country": "Italy",
+          "country_code": "IT",
+          "primary_language": "Italian"
+        },
+        {
+          "name": "Greek",
+          "country": "Greece",
+          "country_code": "GR",
+          "primary_language": "Greek"
+        },
+        {
+          "name": "Portuguese",
+          "country": "Portugal",
+          "country_code": "PT",
+          "primary_language": "Portuguese"
+        },
+        {
+          "name": "Basque",
+          "country": "Spain",
+          "country_code": "ES-PV",
+          "primary_language": "Basque"
+        }
+      ]
+    },
+    {
+      "id": "macro-central-eastern-europe",
+      "group_number": 5,
+      "title": "Central, Eastern & Baltic Europe",
+      "affinity_count": 9,
+      "affinities": [
+        {
+          "name": "Polish",
+          "country": "Poland",
+          "country_code": "PL",
+          "primary_language": "Polish"
+        },
+        {
+          "name": "Russian",
+          "country": "Russia",
+          "country_code": "RU",
+          "primary_language": "Russian"
+        },
+        {
+          "name": "Ukrainian",
+          "country": "Ukraine",
+          "country_code": "UA",
+          "primary_language": "Ukrainian"
+        },
+        {
+          "name": "Czech",
+          "country": "Czechia",
+          "country_code": "CZ",
+          "primary_language": "Czech"
+        },
+        {
+          "name": "Slovak",
+          "country": "Slovakia",
+          "country_code": "SK",
+          "primary_language": "Slovak"
+        },
+        {
+          "name": "Hungarian",
+          "country": "Hungary",
+          "country_code": "HU",
+          "primary_language": "Hungarian"
+        },
+        {
+          "name": "Romanian",
+          "country": "Romania",
+          "country_code": "RO",
+          "primary_language": "Romanian"
+        },
+        {
+          "name": "Lithuanian",
+          "country": "Lithuania",
+          "country_code": "LT",
+          "primary_language": "Lithuanian"
+        },
+        {
+          "name": "Latvian",
+          "country": "Latvia",
+          "country_code": "LV",
+          "primary_language": "Latvian"
+        }
+      ]
+    },
+    {
+      "id": "macro-balkan-adriatic",
+      "group_number": 6,
+      "title": "Balkan & Adriatic",
+      "affinity_count": 7,
+      "affinities": [
+        {
+          "name": "Croatian",
+          "country": "Croatia",
+          "country_code": "HR",
+          "primary_language": "Croatian"
+        },
+        {
+          "name": "Serbian",
+          "country": "Serbia",
+          "country_code": "RS",
+          "primary_language": "Serbian"
+        },
+        {
+          "name": "Bosnian",
+          "country": "Bosnia and Herzegovina",
+          "country_code": "BA",
+          "primary_language": "Bosnian"
+        },
+        {
+          "name": "Albanian",
+          "country": "Albania",
+          "country_code": "AL",
+          "primary_language": "Albanian"
+        },
+        {
+          "name": "Bulgarian",
+          "country": "Bulgaria",
+          "country_code": "BG",
+          "primary_language": "Bulgarian"
+        },
+        {
+          "name": "Slovenian",
+          "country": "Slovenia",
+          "country_code": "SI",
+          "primary_language": "Slovenian"
+        },
+        {
+          "name": "Macedonian",
+          "country": "North Macedonia",
+          "country_code": "MK",
+          "primary_language": "Macedonian"
+        }
+      ]
+    },
+    {
+      "id": "macro-jewish-heritage",
+      "group_number": 7,
+      "title": "Jewish Heritage",
+      "affinity_count": 3,
+      "affinities": [
+        {
+          "name": "Jewish",
+          "country": "Global Diaspora",
+          "country_code": "JEWISH",
+          "primary_language": "English"
+        },
+        {
+          "name": "Ashkenazi Jewish",
+          "country": "Global Diaspora",
+          "country_code": "JEWISH",
+          "primary_language": "English"
+        },
+        {
+          "name": "Israeli",
+          "country": "Israel",
+          "country_code": "IL",
+          "primary_language": "Hebrew"
+        }
+      ]
+    },
+    {
+      "id": "macro-middle-east-north-africa",
+      "group_number": 8,
+      "title": "Middle East & North Africa (MENA)",
+      "affinity_count": 11,
+      "affinities": [
+        {
+          "name": "Arab",
+          "country": "MENA Region",
+          "country_code": "ARAB",
+          "primary_language": "Arabic"
+        },
+        {
+          "name": "Lebanese",
+          "country": "Lebanon",
+          "country_code": "LB",
+          "primary_language": "Arabic"
+        },
+        {
+          "name": "Iranian",
+          "country": "Iran",
+          "country_code": "IR",
+          "primary_language": "Persian"
+        },
+        {
+          "name": "Egyptian",
+          "country": "Egypt",
+          "country_code": "EG",
+          "primary_language": "Arabic"
+        },
+        {
+          "name": "Armenian",
+          "country": "Armenia",
+          "country_code": "AM",
+          "primary_language": "Armenian"
+        },
+        {
+          "name": "Iraqi",
+          "country": "Iraq",
+          "country_code": "IQ",
+          "primary_language": "Arabic"
+        },
+        {
+          "name": "Syrian",
+          "country": "Syria",
+          "country_code": "SY",
+          "primary_language": "Arabic"
+        },
+        {
+          "name": "Moroccan",
+          "country": "Morocco",
+          "country_code": "MA",
+          "primary_language": "Arabic"
+        },
+        {
+          "name": "Turkish",
+          "country": "Turkey",
+          "country_code": "TR",
+          "primary_language": "Turkish"
+        },
+        {
+          "name": "Palestinian",
+          "country": "Palestine",
+          "country_code": "PS",
+          "primary_language": "Arabic"
+        },
+        {
+          "name": "Assyrian",
+          "country": "Mesopotamia",
+          "country_code": "IQ-SYR",
+          "primary_language": "Syriac"
+        }
+      ]
+    },
+    {
+      "id": "macro-mexican-central-american",
+      "group_number": 9,
+      "title": "Mexican & Central American",
+      "affinity_count": 7,
+      "affinities": [
+        {
+          "name": "Mexican",
+          "country": "Mexico",
+          "country_code": "MX",
+          "primary_language": "Spanish"
+        },
+        {
+          "name": "Salvadoran",
+          "country": "El Salvador",
+          "country_code": "SV",
+          "primary_language": "Spanish"
+        },
+        {
+          "name": "Guatemalan",
+          "country": "Guatemala",
+          "country_code": "GT",
+          "primary_language": "Spanish"
+        },
+        {
+          "name": "Honduran",
+          "country": "Honduras",
+          "country_code": "HN",
+          "primary_language": "Spanish"
+        },
+        {
+          "name": "Nicaraguan",
+          "country": "Nicaragua",
+          "country_code": "NI",
+          "primary_language": "Spanish"
+        },
+        {
+          "name": "Costa Rican",
+          "country": "Costa Rica",
+          "country_code": "CR",
+          "primary_language": "Spanish"
+        },
+        {
+          "name": "Hispanic",
+          "country": "Latin America",
+          "country_code": "LATAM",
+          "primary_language": "Spanish"
+        }
+      ]
+    },
+    {
+      "id": "macro-caribbean-island-latin",
+      "group_number": 10,
+      "title": "Caribbean & Island Latin America",
+      "affinity_count": 9,
+      "affinities": [
+        {
+          "name": "Puerto Rican",
+          "country": "Puerto Rico",
+          "country_code": "PR",
+          "primary_language": "Spanish"
+        },
+        {
+          "name": "Cuban",
+          "country": "Cuba",
+          "country_code": "CU",
+          "primary_language": "Spanish"
+        },
+        {
+          "name": "Dominican",
+          "country": "Dominican Republic",
+          "country_code": "DO",
+          "primary_language": "Spanish"
+        },
+        {
+          "name": "Jamaican",
+          "country": "Jamaica",
+          "country_code": "JM",
+          "primary_language": "English"
+        },
+        {
+          "name": "Haitian",
+          "country": "Haiti",
+          "country_code": "HT",
+          "primary_language": "French"
+        },
+        {
+          "name": "Guyanese",
+          "country": "Guyana",
+          "country_code": "GY",
+          "primary_language": "English"
+        },
+        {
+          "name": "West Indian",
+          "country": "West Indies",
+          "country_code": "WEST-INDIES",
+          "primary_language": "English"
+        },
+        {
+          "name": "Bahamian",
+          "country": "Bahamas",
+          "country_code": "BS",
+          "primary_language": "English"
+        },
+        {
+          "name": "Trinidadian & Tobagonian",
+          "country": "Trinidad and Tobago",
+          "country_code": "TT",
+          "primary_language": "English"
+        }
+      ]
+    },
+    {
+      "id": "macro-south-american",
+      "group_number": 11,
+      "title": "South American",
+      "affinity_count": 8,
+      "affinities": [
+        {
+          "name": "Colombian",
+          "country": "Colombia",
+          "country_code": "CO",
+          "primary_language": "Spanish"
+        },
+        {
+          "name": "Venezuelan",
+          "country": "Venezuela",
+          "country_code": "VE",
+          "primary_language": "Spanish"
+        },
+        {
+          "name": "Peruvian",
+          "country": "Peru",
+          "country_code": "PE",
+          "primary_language": "Spanish"
+        },
+        {
+          "name": "Ecuadorian",
+          "country": "Ecuador",
+          "country_code": "EC",
+          "primary_language": "Spanish"
+        },
+        {
+          "name": "Brazilian",
+          "country": "Brazil",
+          "country_code": "BR",
+          "primary_language": "Portuguese"
+        },
+        {
+          "name": "Argentine",
+          "country": "Argentina",
+          "country_code": "AR",
+          "primary_language": "Spanish"
+        },
+        {
+          "name": "Chilean",
+          "country": "Chile",
+          "country_code": "CL",
+          "primary_language": "Spanish"
+        },
+        {
+          "name": "Bolivian",
+          "country": "Bolivia",
+          "country_code": "BO",
+          "primary_language": "Spanish"
+        }
+      ]
+    },
+    {
+      "id": "macro-south-asian",
+      "group_number": 12,
+      "title": "South Asian",
+      "affinity_count": 7,
+      "affinities": [
+        {
+          "name": "Indian",
+          "country": "India",
+          "country_code": "IN",
+          "primary_language": "Hindi"
+        },
+        {
+          "name": "Pakistani",
+          "country": "Pakistan",
+          "country_code": "PK",
+          "primary_language": "Urdu"
+        },
+        {
+          "name": "Bangladeshi",
+          "country": "Bangladesh",
+          "country_code": "BD",
+          "primary_language": "Bengali"
+        },
+        {
+          "name": "Nepali",
+          "country": "Nepal",
+          "country_code": "NP",
+          "primary_language": "Nepali"
+        },
+        {
+          "name": "Sri Lankan",
+          "country": "Sri Lanka",
+          "country_code": "LK",
+          "primary_language": "Sinhala"
+        },
+        {
+          "name": "Afghan",
+          "country": "Afghanistan",
+          "country_code": "AF",
+          "primary_language": "Persian"
+        },
+        {
+          "name": "Azerbaijani",
+          "country": "Azerbaijan",
+          "country_code": "AZ",
+          "primary_language": "Azerbaijani"
+        }
+      ]
+    },
+    {
+      "id": "macro-east-asian",
+      "group_number": 13,
+      "title": "East Asian",
+      "affinity_count": 5,
+      "affinities": [
+        {
+          "name": "Chinese",
+          "country": "China",
+          "country_code": "CN",
+          "primary_language": "Mandarin"
+        },
+        {
+          "name": "Taiwanese",
+          "country": "Taiwan",
+          "country_code": "TW",
+          "primary_language": "Mandarin"
+        },
+        {
+          "name": "Korean",
+          "country": "South Korea",
+          "country_code": "KR",
+          "primary_language": "Korean"
+        },
+        {
+          "name": "Japanese",
+          "country": "Japan",
+          "country_code": "JP",
+          "primary_language": "Japanese"
+        },
+        {
+          "name": "Tibetan",
+          "country": "Tibet",
+          "country_code": "CN-XZ",
+          "primary_language": "Tibetan"
+        }
+      ]
+    },
+    {
+      "id": "macro-southeast-asian-pacific",
+      "group_number": 14,
+      "title": "Southeast Asian & Pacific Islander",
+      "affinity_count": 10,
+      "affinities": [
+        {
+          "name": "Filipino",
+          "country": "Philippines",
+          "country_code": "PH",
+          "primary_language": "Tagalog"
+        },
+        {
+          "name": "Vietnamese",
+          "country": "Vietnam",
+          "country_code": "VN",
+          "primary_language": "Vietnamese"
+        },
+        {
+          "name": "Thai",
+          "country": "Thailand",
+          "country_code": "TH",
+          "primary_language": "Thai"
+        },
+        {
+          "name": "Cambodian",
+          "country": "Cambodia",
+          "country_code": "KH",
+          "primary_language": "Khmer"
+        },
+        {
+          "name": "Laotian",
+          "country": "Laos",
+          "country_code": "LA",
+          "primary_language": "Lao"
+        },
+        {
+          "name": "Hmong",
+          "country": "Southeast Asia",
+          "country_code": "HMN",
+          "primary_language": "Hmong"
+        },
+        {
+          "name": "Burmese",
+          "country": "Myanmar",
+          "country_code": "MM",
+          "primary_language": "Burmese"
+        },
+        {
+          "name": "Indonesian",
+          "country": "Indonesia",
+          "country_code": "ID",
+          "primary_language": "Indonesian"
+        },
+        {
+          "name": "Native Hawaiian",
+          "country": "United States",
+          "country_code": "US-HI",
+          "primary_language": "English"
+        },
+        {
+          "name": "Samoan",
+          "country": "Samoa",
+          "country_code": "WS",
+          "primary_language": "Samoan"
+        }
+      ]
+    },
+    {
+      "id": "macro-sub-saharan-african-indigenous",
+      "group_number": 15,
+      "title": "Sub-Saharan African & Indigenous Americas",
+      "affinity_count": 16,
+      "affinities": [
+        {
+          "name": "African American",
+          "country": "United States",
+          "country_code": "US-AA",
+          "primary_language": "English"
+        },
+        {
+          "name": "Nigerian",
+          "country": "Nigeria",
+          "country_code": "NG",
+          "primary_language": "Yoruba"
+        },
+        {
+          "name": "Ethiopian",
+          "country": "Ethiopia",
+          "country_code": "ET",
+          "primary_language": "Amharic"
+        },
+        {
+          "name": "Ghanaian",
+          "country": "Ghana",
+          "country_code": "GH",
+          "primary_language": "English"
+        },
+        {
+          "name": "Kenyan",
+          "country": "Kenya",
+          "country_code": "KE",
+          "primary_language": "Swahili"
+        },
+        {
+          "name": "Somali",
+          "country": "Somalia",
+          "country_code": "SO",
+          "primary_language": "Somali"
+        },
+        {
+          "name": "Eritrean",
+          "country": "Eritrea",
+          "country_code": "ER",
+          "primary_language": "Tigrinya"
+        },
+        {
+          "name": "Congolese",
+          "country": "DR Congo",
+          "country_code": "CD",
+          "primary_language": "French"
+        },
+        {
+          "name": "Liberian",
+          "country": "Liberia",
+          "country_code": "LR",
+          "primary_language": "English"
+        },
+        {
+          "name": "Sudanese",
+          "country": "Sudan",
+          "country_code": "SD",
+          "primary_language": "Arabic"
+        },
+        {
+          "name": "Senegalese",
+          "country": "Senegal",
+          "country_code": "SN",
+          "primary_language": "French"
+        },
+        {
+          "name": "Sierra Leonean",
+          "country": "Sierra Leone",
+          "country_code": "SL",
+          "primary_language": "English"
+        },
+        {
+          "name": "South African",
+          "country": "South Africa",
+          "country_code": "ZA",
+          "primary_language": "English"
+        },
+        {
+          "name": "Ugandan",
+          "country": "Uganda",
+          "country_code": "UG",
+          "primary_language": "English"
+        },
+        {
+          "name": "Cape Verdean",
+          "country": "Cabo Verde",
+          "country_code": "CV",
+          "primary_language": "Portuguese"
+        },
+        {
+          "name": "Native American",
+          "country": "United States",
+          "country_code": "US-AIAN",
+          "primary_language": "English"
+        }
+      ]
+    }
+  ],
+  "cleared_languages": [
+    "English",
+    "Spanish",
+    "Mandarin",
+    "Hindi",
+    "Arabic",
+    "Vietnamese",
+    "French",
+    "Korean",
+    "Russian",
+    "Tagalog",
+    "German",
+    "Italian",
+    "Polish",
+    "Japanese",
+    "Urdu",
+    "Greek",
+    "Portuguese",
+    "Persian",
+    "Armenian",
+    "Hebrew",
+    "Turkish",
+    "Serbian",
+    "Bengali",
+    "Romanian",
+    "Nepali",
+    "Bosnian",
+    "Burmese",
+    "Punjabi",
+    "Amharic",
+    "Ukrainian",
+    "Albanian",
+    "Gujarati",
+    "Croatian",
+    "Somali",
+    "Hungarian",
+    "Tibetan",
+    "Akan",
+    "Yoruba",
+    "Finnish",
+    "Dutch",
+    "Bulgarian",
+    "Swedish",
+    "Czech"
+  ]
+}

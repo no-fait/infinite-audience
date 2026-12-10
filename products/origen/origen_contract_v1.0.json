@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Origen by Infinite Audience Input and Output Contract",
+  "version": "1.0",
+  "type": "object",
+  "description": "Public contract covering input signals accepted by Origen and structured cultural affinity, linguistic preference, confidence, and governance fields returned per record.",
+  "input_record": {
+    "type": "object",
+    "additionalProperties": true,
+    "properties": {
+      "row_id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Caller correlation identifier, returned unchanged so outputs join cleanly back to source records."
+      },
+      "first_name": {
+        "type": "string",
+        "description": "Given name. Normalized automatically across spelling variants and punctuation."
+      },
+      "middle_name": {
+        "type": "string",
+        "description": "Optional middle name or initial used to strengthen disambiguation."
+      },
+      "last_name": {
+        "type": "string",
+        "description": "Family surname. Compound and hyphenated surnames are supported."
+      },
+      "address_1": {
+        "type": "string",
+        "description": "Street address line used for neighborhood demographic and commercial context matching."
+      },
+      "city": {
+        "type": "string",
+        "description": "City name."
+      },
+      "state": {
+        "type": "string",
+        "description": "Two-letter U.S. state abbreviation (for example, FL, TX, NY). Determines privacy governance behavior."
+      },
+      "zip": {
+        "type": "string",
+        "description": "5-digit U.S. ZIP code (or ZIP+4 when operating in aggregated neighborhood governance mode)."
+      },
+      "latitude": {
+        "type": "number",
+        "description": "Optional WGS84 latitude if pre-geocoded coordinates are supplied in place of street address geocoding."
+      },
+      "longitude": {
+        "type": "number",
+        "description": "Optional WGS84 longitude if pre-geocoded coordinates are supplied in place of street address geocoding."
+      }
+    }
+  },
+  "output_record": {
+    "type": "object",
+    "required": [
+      "row_id",
+      "cultural_affinity_group",
+      "cultural_affinity",
+      "country_of_origin",
+      "language",
+      "top1_prob",
+      "top2_prob",
+      "confidence_score",
+      "governance_mode"
+    ],
+    "properties": {
+      "row_id": {
+        "type": "string",
+        "description": "Echoed caller correlation identifier."
+      },
+      "cultural_affinity_group": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Assigned macro cultural group across 15 global heritage categories."
+      },
+      "cultural_affinity": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Primary predicted cultural affinity label."
+      },
+      "cultural_affinity_secondary": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Secondary ranked cultural affinity candidate when secondary signal is meaningful."
+      },
+      "country_of_origin": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Mapped heritage country or territory aligned with the primary cultural affinity."
+      },
+      "language": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Predicted preferred spoken language (43 commercially substantial cleared languages across 66 modeled languages)."
+      },
+      "top1_prob": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "minimum": 0,
+        "maximum": 1,
+        "description": "Calibrated posterior probability for the primary cultural affinity assignment."
+      },
+      "top2_prob": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "minimum": 0,
+        "maximum": 1,
+        "description": "Calibrated posterior probability for the secondary cultural affinity candidate."
+      },
+      "confidence_score": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "description": "Composite prediction certainty combining margin between top candidates, multi-signal consensus, and input completeness."
+      },
+      "governance_mode": {
+        "type": "string",
+        "enum": [
+          "individual",
+          "neighborhood_zip4_block_group"
+        ],
+        "description": "Governance mode applied to the record based on state privacy laws and advertising platform rules."
+      }
+    }
+  }
+}

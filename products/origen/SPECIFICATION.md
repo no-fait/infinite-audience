@@ -1,0 +1,100 @@
+# Origen by Infinite Audience: Specification (v1.0)
+
+**Product Specification:** v1.0 Baseline  
+**Release Tag:** `origen-v1.0`  
+**Product Directory:** `products/origen/`  
+
+---
+
+## 1. Overview & Capabilities
+
+**Origen by Infinite Audience** is a standalone cultural affinity and language intelligence engine built for compliant multicultural marketing, customer experience personalization, and localized creative activation.
+
+Legacy providers collapse diverse communities into coarse top-level labels. Origen combines name intelligence with neighborhood demographic and commercial context (such as cultural restaurants, bakeries, and specialty grocers) to return calibrated primary and secondary cultural affinities, preferred spoken language, and transparent confidence scores.
+
+### Modeling Scale & Signal Depth
+- **225K+** scored name and linguistic signals across global naming traditions
+- **8M+** U.S. micro-neighborhood priors
+- **100+** cultural commercial venue categories supporting local enclave context
+- **115** commercially substantial cultural affinities across **15** macro cultural groups (**148** modeled origins)
+- **40+** preferred spoken languages (**43** cleared named languages across **66** modeled languages)
+
+---
+
+## 2. Input & Output Contract
+
+### Input Fields (`input_record`)
+
+| Field | Required | Description |
+| :--- | :---: | :--- |
+| `row_id` | Recommended | Your record identifier, echoed unchanged in every output row for deterministic joins. |
+| `first_name` | Conditional | Given name. Normalized automatically across common spelling and punctuation variants. |
+| `middle_name` | Optional | Middle name or initial used to strengthen disambiguation between overlapping heritage signals. |
+| `last_name` | Conditional | Family surname. Compound and hyphenated surnames are supported. |
+| `address_1` | Conditional | Street address used to resolve local demographic and commercial neighborhood context. |
+| `city` | Optional | City name. |
+| `state` | Recommended | Two-letter U.S. state code (for example, `FL`, `TX`, `NY`). Controls automated state-level privacy governance. |
+| `zip` | Conditional | 5-digit U.S. ZIP code (or ZIP+4 when operating in neighborhood governance mode). |
+| `latitude` | Optional | Pre-geocoded WGS84 latitude (used alongside `longitude` when street geocoding is skipped). |
+| `longitude` | Optional | Pre-geocoded WGS84 longitude (used alongside `latitude` when street geocoding is skipped). |
+
+### Output Fields (`output_record`)
+
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `row_id` | `string` | Caller correlation identifier echoed unchanged. |
+| `cultural_affinity_group` | `string` | Macro cultural group across the 15 heritage categories. |
+| `cultural_affinity` | `string` | Primary cultural affinity prediction (across 115 commercial affinities / 148 origins). |
+| `cultural_affinity_secondary` | `string` | Secondary ranked affinity candidate when secondary evidence is present. |
+| `country_of_origin` | `string` | Heritage country or territory corresponding to the primary affinity. |
+| `language` | `string` | Preferred spoken language (`43` cleared commercial languages across `66` modeled languages). |
+| `top1_prob` | `number` | Calibrated posterior probability (`0.0` to `1.0`) for the primary affinity. |
+| `top2_prob` | `number` | Calibrated posterior probability (`0.0` to `1.0`) for the secondary affinity candidate. |
+| `confidence_score` | `number` | Composite confidence score blending candidate margin, signal agreement, and input completeness. |
+| `governance_mode` | `string` | Privacy mode applied to the record (`individual` or `neighborhood_zip4_block_group`). |
+
+---
+
+## 3. Cultural Affinity & Language Taxonomy
+
+All 15 macro cultural groups and 115 commercially substantial cultural affinities (plus 43 cleared preferred languages) are enumerated in [`origen_taxonomy_v1.0.json`](origen_taxonomy_v1.0.json).
+
+| Group # | Macro Cultural Group | Commercial Affinities |
+| :---: | :--- | :---: |
+| 1 | British Isles & Anglo-Celtic | 5 |
+| 2 | Western & Alpine Europe | 8 |
+| 3 | Nordic & Scandinavian | 6 |
+| 4 | Southern & Mediterranean Europe | 4 |
+| 5 | Central, Eastern & Baltic Europe | 9 |
+| 6 | Balkan & Adriatic | 7 |
+| 7 | Jewish Heritage | 3 |
+| 8 | Middle East & North Africa (MENA) | 11 |
+| 9 | Mexican & Central American | 7 |
+| 10 | Caribbean & Island Latin America | 9 |
+| 11 | South American | 8 |
+| 12 | South Asian | 7 |
+| 13 | East Asian | 5 |
+| 14 | Southeast Asian & Pacific Islander | 10 |
+| 15 | Sub-Saharan African & Indigenous Americas | 16 |
+
+---
+
+## 4. Delivery Surfaces
+
+Origen v1.0 is delivered exclusively through two production surfaces:
+
+1. **Bulk File Batch via API:** Upload customer lists or partner files through the Infinite Audience API for asynchronous processing and export enriched cultural affinity, language, and confidence columns joined back via `row_id`.
+2. **MCP Server & AI Agents:** Query and activate Origen workflows directly from Model Context Protocol (MCP) clients and AI agent workspaces.
+
+---
+
+## 5. Privacy & Platform Compliance Governance
+
+Origen builds state privacy laws and advertising platform rules into every workflow:
+
+- **State Privacy Law Compliance:** We respect all state privacy laws covering sensitive personal information (SPI). Individual-level affinity fields are automatically suppressed or governed according to state jurisdiction, and opt-out / deletion signals are honored automatically.
+- **Advertising Platform Compliance:** Because major advertising platforms restrict sensitive demographic targeting at the individual level, Origen supports **ZIP+4 and Census Block Group neighborhood affinities** alongside language preferences as privacy-safe signals where platform rules or state restrictions apply.
+
+---
+
+*Maintained by **Finn** (<finn@infiniteaudience.ai>) • Infinite Audience*
