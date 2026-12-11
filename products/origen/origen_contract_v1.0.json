@@ -3,7 +3,7 @@
   "title": "Origen by Infinite Audience Input and Output Contract",
   "version": "1.0",
   "type": "object",
-  "description": "Public contract covering the 12 accepted input signals (with 3-tier location precedence: point -> latitude/longitude -> street address) and 10 structured cultural affinity, linguistic preference, race, and certainty fields returned per record.",
+  "description": "Public contract covering the 12 core input signals plus optional full_name (with 3-tier location precedence: point -> latitude/longitude -> street address, plus automatic full-name parsing precedence) and 10 structured cultural affinity, linguistic preference, race, and certainty fields returned per record.",
   "input_record": {
     "type": "object",
     "additionalProperties": true,
@@ -86,14 +86,21 @@
           "string",
           "null"
         ],
-        "description": "Optional middle name or initial used to strengthen disambiguation."
+        "description": "Optional middle name, initial, or retained maiden surname used to strengthen disambiguation."
       },
       "last_name": {
         "type": [
           "string",
           "null"
         ],
-        "description": "Family surname. Compound and hyphenated surnames are supported."
+        "description": "Family surname. Compound and positionally weighted hyphenated surnames are supported."
+      },
+      "full_name": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Optional unparsed full name string (13th optional input column). Explicit first_name and last_name always take precedence; when both are blank or omitted, full_name is parsed automatically into given, middle, and family components (handling \"Last, First Middle\", honorific prefixes such as Dr. or Mrs., suffixes such as Jr. or III, and compound surnames)."
       }
     }
   },

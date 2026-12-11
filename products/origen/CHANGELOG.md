@@ -11,6 +11,7 @@ Established the official v1.0 public baseline for **Origen by Infinite Audience*
 
 - **16 Macro Groups & 123 Cultural Affinities:** Publishes machine-readable taxonomy coverage across 16 macro cultural groups and 123 commercially substantial cultural affinities (across 148 modeled origins).
 - **56 Cleared Spoken Languages:** Expands national multilingual readiness with 56 cleared spoken languages (across 66 modeled languages) for in-language creative personalization.
+- **Flexible Input Contract (`point`, `zip`, Optional `full_name`):** Supports 3-tier location precedence (`point` -> `latitude`/`longitude` -> street address), parsed name inputs, optional `full_name` automatic parsing fallback, compound/hyphenated surname weighting, and retained maiden middle-name disambiguation.
 - **Privacy & Ad-Platform Governance:** Supports automatic state privacy governance alongside privacy-safe ZIP+4 and Census Block Group neighborhood affinities for restricted states and advertising platforms.
 
 ### Release Assets

@@ -25,10 +25,11 @@ Legacy providers collapse diverse communities into coarse top-level labels. Orig
 
 ### Input Fields (`input_record`)
 
-Origen accepts 12 standardized input columns and resolves geographic context using strict **3-tier location precedence**:
-1. **`point`**: Used directly when a pre-geocoded geospatial point is provided (skips street geocoding).
-2. **`latitude` + `longitude`**: Converted directly when valid coordinates are supplied (ignoring `(0, 0)` and out-of-range values).
-3. **Street Address (`address_1`, `address_2`, `city`, `state`, `zip`)**: Resolves rooftop or ZIP-level context when coordinates are omitted, falling back cleanly to primary `city` + `state` when `zip` is missing.
+Origen accepts 12 core input columns plus an optional 13th `full_name` column, resolving geography and names deterministically:
+1. **`point`** (Tier 1 location): Used directly when a pre-geocoded geospatial point is provided (skips street geocoding).
+2. **`latitude` + `longitude`** (Tier 2 location): Converted directly when valid coordinates are supplied (ignoring `(0, 0)` and out-of-range values).
+3. **Street Address (`address_1`, `address_2`, `city`, `state`, `zip`)** (Tier 3 location): Resolves rooftop or ZIP-level context when coordinates are omitted, falling back cleanly to primary `city` + `state` when `zip` is missing.
+4. **Name Precedence (`first_name` / `last_name` -> `full_name`)**: Explicit `first_name` and `last_name` always take precedence. When both are blank or omitted and `full_name` is provided, Origen parses `full_name` automatically (including `"Last, First Middle"`, honorifics like `Dr.` / `Mrs.`, suffixes like `Jr.` / `III`, and compound surnames). Retained maiden middle names and hyphenated surnames are evaluated directly during scoring.
 
 | Field | Required | Description |
 | :--- | :---: | :--- |
@@ -42,8 +43,9 @@ Origen accepts 12 standardized input columns and resolves geographic context usi
 | `state` | Recommended | Two-letter U.S. state code (for example, `FL`, `TX`, `NY`). Controls automated state-level privacy governance. |
 | `zip` | Conditional | 5-digit U.S. ZIP code (normalized automatically across ZIP and ZIP+4 formats). |
 | `first_name` | Conditional | Given name. Normalized automatically across common spelling and punctuation variants. |
-| `middle_name` | Optional | Middle name or initial used to strengthen disambiguation between overlapping heritage signals. |
+| `middle_name` | Optional | Middle name, initial, or retained maiden surname used to strengthen disambiguation between overlapping heritage signals. |
 | `last_name` | Conditional | Family surname. Compound and hyphenated surnames are supported. |
+| `full_name` | Optional | Unparsed full name (13th optional input column). Parsed automatically when both `first_name` and `last_name` are omitted (supporting `"Last, First Middle"`, honorifics, suffixes, and compound surnames). |
 
 ### Output Fields (`output_record`)
 
