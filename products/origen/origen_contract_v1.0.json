@@ -166,7 +166,7 @@
           "string",
           "null"
         ],
-        "description": "Predicted preferred spoken language (43 commercially substantial cleared languages across 66 modeled languages)."
+        "description": "Predicted preferred spoken language (56 commercially substantial cleared languages across 66 modeled languages)."
       },
       "top1_prob": {
         "type": [

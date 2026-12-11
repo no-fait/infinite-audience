@@ -2,9 +2,9 @@
   "version": "1.0",
   "summary": {
     "macro_cultural_groups": 16,
-    "commercial_cultural_affinities": 115,
+    "commercial_cultural_affinities": 123,
     "engine_total_origins": 148,
-    "commercial_languages": 43,
+    "commercial_languages": 56,
     "engine_modeled_languages": 66,
     "delivery_surfaces": [
       "Bulk File Batch via API",
@@ -158,7 +158,7 @@
       "id": "macro-southern-mediterranean-europe",
       "group_number": 4,
       "title": "Southern & Mediterranean Europe",
-      "affinity_count": 4,
+      "affinity_count": 5,
       "affinities": [
         {
           "name": "Italian",
@@ -183,6 +183,12 @@
           "country": "Spain",
           "country_code": "ES-PV",
           "primary_language": "Basque"
+        },
+        {
+          "name": "Spaniard",
+          "country": "Spain",
+          "country_code": "ES",
+          "primary_language": "Spanish"
         }
       ]
     },
@@ -190,7 +196,7 @@
       "id": "macro-central-eastern-europe",
       "group_number": 5,
       "title": "Central, Eastern & Baltic Europe",
-      "affinity_count": 9,
+      "affinity_count": 10,
       "affinities": [
         {
           "name": "Polish",
@@ -245,6 +251,12 @@
           "country": "Latvia",
           "country_code": "LV",
           "primary_language": "Latvian"
+        },
+        {
+          "name": "Belarusian",
+          "country": "Belarus",
+          "country_code": "BY",
+          "primary_language": "Russian"
         }
       ]
     },
@@ -328,7 +340,7 @@
       "id": "macro-middle-east-north-africa",
       "group_number": 8,
       "title": "Middle East & North Africa (MENA)",
-      "affinity_count": 11,
+      "affinity_count": 12,
       "affinities": [
         {
           "name": "Arab",
@@ -395,6 +407,12 @@
           "country": "Mesopotamia",
           "country_code": "IQ-SYR",
           "primary_language": "Syriac"
+        },
+        {
+          "name": "Georgian",
+          "country": "Georgia",
+          "country_code": "GE",
+          "primary_language": "Georgian"
         }
       ]
     },
@@ -570,7 +588,7 @@
       "id": "macro-south-asian",
       "group_number": 12,
       "title": "South Asian",
-      "affinity_count": 7,
+      "affinity_count": 8,
       "affinities": [
         {
           "name": "Indian",
@@ -613,6 +631,12 @@
           "country": "Azerbaijan",
           "country_code": "AZ",
           "primary_language": "Azerbaijani"
+        },
+        {
+          "name": "Uzbek",
+          "country": "Uzbekistan",
+          "country_code": "UZ",
+          "primary_language": "Uzbek"
         }
       ]
     },
@@ -620,7 +644,7 @@
       "id": "macro-east-asian",
       "group_number": 13,
       "title": "East Asian",
-      "affinity_count": 5,
+      "affinity_count": 6,
       "affinities": [
         {
           "name": "Chinese",
@@ -651,6 +675,12 @@
           "country": "Tibet",
           "country_code": "CN-XZ",
           "primary_language": "Tibetan"
+        },
+        {
+          "name": "Mongolian",
+          "country": "Mongolia",
+          "country_code": "MN",
+          "primary_language": "Mongolian"
         }
       ]
     },
@@ -658,7 +688,7 @@
       "id": "macro-southeast-asian-pacific",
       "group_number": 14,
       "title": "Southeast Asian & Pacific Islander",
-      "affinity_count": 10,
+      "affinity_count": 12,
       "affinities": [
         {
           "name": "Filipino",
@@ -719,6 +749,18 @@
           "country": "Samoa",
           "country_code": "WS",
           "primary_language": "Samoan"
+        },
+        {
+          "name": "Tongan",
+          "country": "Tonga",
+          "country_code": "TO",
+          "primary_language": "Tongan"
+        },
+        {
+          "name": "Chamorro",
+          "country": "Guam",
+          "country_code": "GU",
+          "primary_language": "Chamorro"
         }
       ]
     },
@@ -726,7 +768,7 @@
       "id": "macro-african-american-diaspora",
       "group_number": 15,
       "title": "African American & African Diaspora",
-      "affinity_count": 15,
+      "affinity_count": 16,
       "affinities": [
         {
           "name": "African American",
@@ -817,6 +859,12 @@
           "country": "Cabo Verde",
           "country_code": "CV",
           "primary_language": "Portuguese"
+        },
+        {
+          "name": "Cameroonian",
+          "country": "Cameroon",
+          "country_code": "CM",
+          "primary_language": "French"
         }
       ]
     },
@@ -840,44 +888,57 @@
     "Spanish",
     "Mandarin",
     "Hindi",
-    "Arabic",
     "Vietnamese",
+    "Arabic",
     "French",
     "Korean",
     "Russian",
     "Tagalog",
     "German",
-    "Italian",
-    "Polish",
-    "Japanese",
     "Urdu",
-    "Greek",
+    "Italian",
+    "Japanese",
+    "Polish",
     "Portuguese",
     "Persian",
+    "Greek",
     "Armenian",
+    "Amharic",
+    "Punjabi",
+    "Gujarati",
     "Hebrew",
     "Turkish",
-    "Serbian",
     "Bengali",
-    "Romanian",
+    "Telugu",
+    "Tamil",
+    "Serbian",
+    "Yoruba",
     "Nepali",
     "Bosnian",
-    "Burmese",
-    "Punjabi",
-    "Amharic",
-    "Ukrainian",
     "Albanian",
-    "Gujarati",
-    "Croatian",
+    "Hmong",
     "Somali",
+    "Burmese",
+    "Romanian",
+    "Malayalam",
+    "Lao",
+    "Khmer",
     "Hungarian",
-    "Tibetan",
+    "Croatian",
     "Akan",
-    "Yoruba",
-    "Finnish",
-    "Dutch",
+    "Tibetan",
+    "Tigrinya",
+    "Igbo",
+    "Ukrainian",
     "Bulgarian",
-    "Swedish",
-    "Czech"
+    "Marathi",
+    "Lithuanian",
+    "Finnish",
+    "Czech",
+    "Indonesian",
+    "Tongan",
+    "Dutch",
+    "Swahili",
+    "Swedish"
   ]
 }

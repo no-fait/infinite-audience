@@ -16,8 +16,8 @@ Legacy providers collapse diverse communities into coarse top-level labels. Orig
 - **225K+** scored name and linguistic signals across global naming traditions
 - **8M+** U.S. micro-neighborhood priors
 - **100+** cultural commercial venue categories supporting local enclave context
-- **115** commercially substantial cultural affinities across **16** macro cultural groups (**148** modeled origins)
-- **40+** preferred spoken languages (**43** cleared named languages across **66** modeled languages)
+- **123** commercially substantial cultural affinities across **16** macro cultural groups (**148** modeled origins)
+- **50+** preferred spoken languages (**56** cleared named languages across **66** modeled languages)
 
 ---
 
@@ -52,10 +52,10 @@ Origen accepts 12 standardized input columns and resolves geographic context usi
 | `row_id` | `string` | Caller correlation identifier echoed unchanged. |
 | `race` | `string` | Assigned federal OMB macro category (`White`, `Black`, `Hispanic`, `Asian`, `AIAN`, `NHPI`, `Two or More Races`, `Other`). |
 | `cultural_affinity_group` | `string` | Macro cultural group across the 16 heritage categories. |
-| `cultural_affinity` | `string` | Primary cultural affinity prediction (across 115 commercial affinities / 148 origins). |
+| `cultural_affinity` | `string` | Primary cultural affinity prediction (across 123 commercial affinities / 148 origins). |
 | `cultural_affinity_secondary` | `string` | Secondary ranked affinity candidate when secondary evidence is present. |
 | `country_of_origin` | `string` | Heritage country or territory corresponding to the primary affinity. |
-| `language` | `string` | Preferred spoken language (`43` cleared commercial languages across `66` modeled languages). |
+| `language` | `string` | Preferred spoken language (`56` cleared commercial languages across `66` modeled languages). |
 | `top1_prob` | `number` | Estimated likelihood (`0.0` to `1.0`) that the primary `cultural_affinity` is the best match (for example, `0.78` = 78% likelihood). |
 | `top2_prob` | `number` | Estimated likelihood (`0.0` to `1.0`) for the runner-up `cultural_affinity_secondary`. Useful alongside `top1_prob` to tell a clear winner from a close call. |
 | `confidence_score` | `number` | Overall reliability score (`0.0` to `1.0`) for filtering and ranking records, reflecting how complete the input was, how strongly the #1 pick leads #2, and whether name and neighborhood signals agreed. |
@@ -63,25 +63,25 @@ Origen accepts 12 standardized input columns and resolves geographic context usi
 
 ## 3. Cultural Affinity & Language Taxonomy
 
-All 16 macro cultural groups and 115 commercially substantial cultural affinities (plus 43 cleared preferred languages) are enumerated in [`origen_taxonomy_v1.0.json`](origen_taxonomy_v1.0.json).
+All 16 macro cultural groups and 123 commercially substantial cultural affinities (plus 56 cleared preferred languages) are enumerated in [`origen_taxonomy_v1.0.json`](origen_taxonomy_v1.0.json).
 
 | Group # | Macro Cultural Group | Commercial Affinities |
 | :---: | :--- | :---: |
 | 1 | British Isles & Anglo-Celtic | 5 |
 | 2 | Western & Alpine Europe | 8 |
 | 3 | Nordic & Scandinavian | 6 |
-| 4 | Southern & Mediterranean Europe | 4 |
-| 5 | Central, Eastern & Baltic Europe | 9 |
+| 4 | Southern & Mediterranean Europe | 5 |
+| 5 | Central, Eastern & Baltic Europe | 10 |
 | 6 | Balkan & Adriatic | 7 |
 | 7 | Jewish Heritage | 3 |
-| 8 | Middle East & North Africa (MENA) | 11 |
+| 8 | Middle East & North Africa (MENA) | 12 |
 | 9 | Mexican & Central American | 7 |
 | 10 | Caribbean & Island Latin America | 9 |
 | 11 | South American | 8 |
-| 12 | South Asian | 7 |
-| 13 | East Asian | 5 |
-| 14 | Southeast Asian & Pacific Islander | 10 |
-| 15 | African American & African Diaspora | 15 |
+| 12 | South Asian | 8 |
+| 13 | East Asian | 6 |
+| 14 | Southeast Asian & Pacific Islander | 12 |
+| 15 | African American & African Diaspora | 16 |
 | 16 | Indigenous Americas | 1 |
 
 ---
