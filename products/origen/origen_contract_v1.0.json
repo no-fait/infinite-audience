@@ -29,6 +29,10 @@
         "type": "string",
         "description": "Street address line used for neighborhood demographic and commercial context matching."
       },
+      "address_2": {
+        "type": "string",
+        "description": "Optional apartment, unit, or suite line."
+      },
       "city": {
         "type": "string",
         "description": "City name."
@@ -74,7 +78,7 @@
           "string",
           "null"
         ],
-        "description": "Assigned macro cultural group across 15 global heritage categories."
+        "description": "Assigned macro cultural group across 16 global heritage categories."
       },
       "cultural_affinity": {
         "type": [

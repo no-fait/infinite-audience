@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "summary": {
-    "macro_cultural_groups": 15,
+    "macro_cultural_groups": 16,
     "commercial_cultural_affinities": 115,
     "engine_total_origins": 148,
     "commercial_languages": 43,
@@ -723,10 +723,10 @@
       ]
     },
     {
-      "id": "macro-sub-saharan-african-indigenous",
+      "id": "macro-african-american-diaspora",
       "group_number": 15,
-      "title": "Sub-Saharan African & Indigenous Americas",
-      "affinity_count": 16,
+      "title": "African American & African Diaspora",
+      "affinity_count": 15,
       "affinities": [
         {
           "name": "African American",
@@ -817,7 +817,15 @@
           "country": "Cabo Verde",
           "country_code": "CV",
           "primary_language": "Portuguese"
-        },
+        }
+      ]
+    },
+    {
+      "id": "macro-indigenous-americas",
+      "group_number": 16,
+      "title": "Indigenous Americas",
+      "affinity_count": 1,
+      "affinities": [
         {
           "name": "Native American",
           "country": "United States",

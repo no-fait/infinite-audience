@@ -16,7 +16,7 @@ Legacy providers collapse diverse communities into coarse top-level labels. Orig
 - **225K+** scored name and linguistic signals across global naming traditions
 - **8M+** U.S. micro-neighborhood priors
 - **100+** cultural commercial venue categories supporting local enclave context
-- **115** commercially substantial cultural affinities across **15** macro cultural groups (**148** modeled origins)
+- **115** commercially substantial cultural affinities across **16** macro cultural groups (**148** modeled origins)
 - **40+** preferred spoken languages (**43** cleared named languages across **66** modeled languages)
 
 ---
@@ -32,6 +32,7 @@ Legacy providers collapse diverse communities into coarse top-level labels. Orig
 | `middle_name` | Optional | Middle name or initial used to strengthen disambiguation between overlapping heritage signals. |
 | `last_name` | Conditional | Family surname. Compound and hyphenated surnames are supported. |
 | `address_1` | Conditional | Street address used to resolve local demographic and commercial neighborhood context. |
+| `address_2` | Optional | Apartment, unit, or suite line. |
 | `city` | Optional | City name. |
 | `state` | Recommended | Two-letter U.S. state code (for example, `FL`, `TX`, `NY`). Controls automated state-level privacy governance. |
 | `zip` | Conditional | 5-digit U.S. ZIP code (or ZIP+4 when operating in neighborhood governance mode). |
@@ -43,7 +44,7 @@ Legacy providers collapse diverse communities into coarse top-level labels. Orig
 | Field | Type | Description |
 | :--- | :--- | :--- |
 | `row_id` | `string` | Caller correlation identifier echoed unchanged. |
-| `cultural_affinity_group` | `string` | Macro cultural group across the 15 heritage categories. |
+| `cultural_affinity_group` | `string` | Macro cultural group across the 16 heritage categories. |
 | `cultural_affinity` | `string` | Primary cultural affinity prediction (across 115 commercial affinities / 148 origins). |
 | `cultural_affinity_secondary` | `string` | Secondary ranked affinity candidate when secondary evidence is present. |
 | `country_of_origin` | `string` | Heritage country or territory corresponding to the primary affinity. |
@@ -57,7 +58,7 @@ Legacy providers collapse diverse communities into coarse top-level labels. Orig
 
 ## 3. Cultural Affinity & Language Taxonomy
 
-All 15 macro cultural groups and 115 commercially substantial cultural affinities (plus 43 cleared preferred languages) are enumerated in [`origen_taxonomy_v1.0.json`](origen_taxonomy_v1.0.json).
+All 16 macro cultural groups and 115 commercially substantial cultural affinities (plus 43 cleared preferred languages) are enumerated in [`origen_taxonomy_v1.0.json`](origen_taxonomy_v1.0.json).
 
 | Group # | Macro Cultural Group | Commercial Affinities |
 | :---: | :--- | :---: |
@@ -75,7 +76,8 @@ All 15 macro cultural groups and 115 commercially substantial cultural affinitie
 | 12 | South Asian | 7 |
 | 13 | East Asian | 5 |
 | 14 | Southeast Asian & Pacific Islander | 10 |
-| 15 | Sub-Saharan African & Indigenous Americas | 16 |
+| 15 | African American & African Diaspora | 15 |
+| 16 | Indigenous Americas | 1 |
 
 ---
 
@@ -83,7 +85,7 @@ All 15 macro cultural groups and 115 commercially substantial cultural affinitie
 
 Origen v1.0 is delivered exclusively through two production surfaces:
 
-1. **Bulk File Batch via API:** Upload customer lists or partner files through the Infinite Audience API for asynchronous processing and export enriched cultural affinity, language, and confidence columns joined back via `row_id`.
+1. **Bulk File Batch via API:** Upload first-party data through the Infinite Audience API for asynchronous processing and export enriched cultural affinity, language, and confidence columns joined back via `row_id`.
 2. **MCP Server & AI Agents:** Query and activate Origen workflows directly from Model Context Protocol (MCP) clients and AI agent workspaces.
 
 ---

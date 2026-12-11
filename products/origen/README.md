@@ -1,7 +1,7 @@
 # Origen by Infinite Audience
 
 [![Specification](https://img.shields.io/badge/Specification-v1.0-blue.svg)](SPECIFICATION.md)
-[![Macro Groups](https://img.shields.io/badge/Macro_Groups-15-green.svg)](#-taxonomy-scale)
+[![Macro Groups](https://img.shields.io/badge/Macro_Groups-16-green.svg)](#-taxonomy-scale)
 [![Cultural Affinities](https://img.shields.io/badge/Cultural_Affinities-115-purple.svg)](#-taxonomy-scale)
 [![Languages](https://img.shields.io/badge/Languages-40+-cyan.svg)](#-taxonomy-scale)
 
@@ -11,7 +11,7 @@ Official public specification, machine-readable schemas, taxonomy catalog, and r
 
 ## Engine Highlights
 
-- **Beyond Coarse Buckets:** Resolves **115** commercially substantial cultural affinities across **15** macro cultural groups (with **148** modeled origins) instead of broad monolithic labels.
+- **Beyond Coarse Buckets:** Resolves **115** commercially substantial cultural affinities across **16** macro cultural groups (with **148** modeled origins) instead of broad monolithic labels.
 - **Linguistic & Neighborhood Context:** Combines name intelligence with neighborhood demographic and commercial context (such as cultural restaurants, bakeries, and specialty grocers) plus **40+** preferred spoken languages (**43** cleared commercial languages).
 - **Privacy & Platform Ready:** Respects all state privacy laws and pairs individual workflows with privacy-safe **ZIP+4 and Census Block Group neighborhood affinities** for restricted states and advertising platforms.
 - **Built for Batch & Agents:** Delivered via **Bulk File Batch via API** and **MCP Server & AI Agents**.
@@ -20,7 +20,7 @@ Official public specification, machine-readable schemas, taxonomy catalog, and r
 
 ## Taxonomy Scale
 
-- **15** Macro Cultural Groups
+- **16** Macro Cultural Groups
 - **115** Commercially Substantial Cultural Affinities (from 148 modeled origins)
 - **43** Cleared Spoken Languages (66 modeled languages)
 - **2** Delivery Surfaces: Bulk File Batch via API and MCP Server & AI Agents
@@ -30,7 +30,7 @@ Official public specification, machine-readable schemas, taxonomy catalog, and r
 ## Documentation & Reference
 
 - **[Product Page](https://infiniteaudience.ai/origen)**: Origen by Infinite Audience product overview and governance architecture.
-- **[Cultural Affinities Catalog](https://infiniteaudience.ai/audiences/cultural-affinities)**: Browse all 15 macro groups, 115 cultural affinities, and 40+ preferred languages.
+- **[Cultural Affinities Catalog](https://infiniteaudience.ai/audiences/cultural-affinities)**: Browse all 16 macro groups, 115 cultural affinities, and 40+ preferred languages.
 - **[Specification](SPECIFICATION.md)**: Complete v1.0 baseline specification covering input/output contracts, signal scale, delivery surfaces, and privacy governance.
 - **[Changelog](CHANGELOG.md)**: Running version history across Origen releases.
 - **[Latest Release Notes](releases/origen-v1.0.md)**: Official release notes for `origen-v1.0`.
@@ -41,7 +41,7 @@ Official public specification, machine-readable schemas, taxonomy catalog, and r
 
 Every release publishes machine-readable assets attached to GitHub Releases:
 - [`origen_contract_v1.0.json`](origen_contract_v1.0.json): JSON Schema documenting accepted input fields and enriched output fields.
-- [`origen_taxonomy_v1.0.json`](origen_taxonomy_v1.0.json): Complete machine-readable catalog of the 15 macro cultural groups, 115 cultural affinities, and 43 cleared languages.
+- [`origen_taxonomy_v1.0.json`](origen_taxonomy_v1.0.json): Complete machine-readable catalog of the 16 macro cultural groups, 115 cultural affinities, and 43 cleared languages.
 - [`SPECIFICATION.md`](SPECIFICATION.md): Standalone baseline specification export.
 
 ---
