@@ -3,7 +3,7 @@
   "title": "Origen by Infinite Audience Input and Output Contract",
   "version": "1.0",
   "type": "object",
-  "description": "Public contract covering input signals accepted by Origen and structured cultural affinity, linguistic preference, confidence, and governance fields returned per record.",
+  "description": "Public contract covering the 12 accepted input signals (with 3-tier location precedence: point -> latitude/longitude -> street address) and 10 structured cultural affinity, linguistic preference, race, and certainty fields returned per record.",
   "input_record": {
     "type": "object",
     "additionalProperties": true,
@@ -13,45 +13,87 @@
         "minLength": 1,
         "description": "Caller correlation identifier, returned unchanged so outputs join cleanly back to source records."
       },
-      "first_name": {
-        "type": "string",
-        "description": "Given name. Normalized automatically across spelling variants and punctuation."
+      "point": {
+        "type": [
+          "string",
+          "object",
+          "null"
+        ],
+        "description": "Optional pre-geocoded WGS84 geospatial point (highest location precedence; bypasses street geocoding when provided)."
       },
-      "middle_name": {
-        "type": "string",
-        "description": "Optional middle name or initial used to strengthen disambiguation."
+      "latitude": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "minimum": -90,
+        "maximum": 90,
+        "description": "Optional WGS84 latitude (used alongside longitude as Tier 2 location precedence when point is omitted)."
       },
-      "last_name": {
-        "type": "string",
-        "description": "Family surname. Compound and hyphenated surnames are supported."
+      "longitude": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "minimum": -180,
+        "maximum": 180,
+        "description": "Optional WGS84 longitude (used alongside latitude as Tier 2 location precedence when point is omitted; (0, 0) is ignored)."
       },
       "address_1": {
-        "type": "string",
-        "description": "Street address line used for neighborhood demographic and commercial context matching."
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Street address line used for Tier 3 neighborhood demographic and commercial context resolution."
       },
       "address_2": {
-        "type": "string",
+        "type": [
+          "string",
+          "null"
+        ],
         "description": "Optional apartment, unit, or suite line."
       },
       "city": {
-        "type": "string",
-        "description": "City name."
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "City name (used with state as fallback when zip is omitted)."
       },
       "state": {
-        "type": "string",
-        "description": "Two-letter U.S. state abbreviation (for example, FL, TX, NY). Determines privacy governance behavior."
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Two-letter U.S. state abbreviation (for example, FL, TX, NY). Used for state-level privacy governance and city/state fallback."
       },
       "zip": {
-        "type": "string",
-        "description": "5-digit U.S. ZIP code (or ZIP+4 when operating in aggregated neighborhood governance mode)."
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "5-digit U.S. ZIP code (normalized automatically across standard ZIP and ZIP+4 formats)."
       },
-      "latitude": {
-        "type": "number",
-        "description": "Optional WGS84 latitude if pre-geocoded coordinates are supplied in place of street address geocoding."
+      "first_name": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Given name. Normalized automatically across spelling variants and punctuation."
       },
-      "longitude": {
-        "type": "number",
-        "description": "Optional WGS84 longitude if pre-geocoded coordinates are supplied in place of street address geocoding."
+      "middle_name": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Optional middle name or initial used to strengthen disambiguation."
+      },
+      "last_name": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Family surname. Compound and hyphenated surnames are supported."
       }
     }
   },
@@ -59,19 +101,37 @@
     "type": "object",
     "required": [
       "row_id",
+      "race",
       "cultural_affinity_group",
       "cultural_affinity",
       "country_of_origin",
       "language",
       "top1_prob",
       "top2_prob",
-      "confidence_score",
-      "governance_mode"
+      "confidence_score"
     ],
     "properties": {
       "row_id": {
         "type": "string",
         "description": "Echoed caller correlation identifier."
+      },
+      "race": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "White",
+          "Black",
+          "Hispanic",
+          "Asian",
+          "AIAN",
+          "NHPI",
+          "Two or More Races",
+          "Other",
+          null
+        ],
+        "description": "Assigned federal OMB macro racial or ethnic category."
       },
       "cultural_affinity_group": {
         "type": [
@@ -115,7 +175,7 @@
         ],
         "minimum": 0,
         "maximum": 1,
-        "description": "Calibrated posterior probability for the primary cultural affinity assignment."
+        "description": "Estimated likelihood (0.0 to 1.0) that the primary cultural_affinity is the best match (for example, 0.78 = 78% likelihood)."
       },
       "top2_prob": {
         "type": [
@@ -124,21 +184,13 @@
         ],
         "minimum": 0,
         "maximum": 1,
-        "description": "Calibrated posterior probability for the secondary cultural affinity candidate."
+        "description": "Estimated likelihood (0.0 to 1.0) for the runner-up cultural_affinity_secondary. Useful alongside top1_prob to tell a clear winner from a close call."
       },
       "confidence_score": {
         "type": "number",
         "minimum": 0,
         "maximum": 1,
-        "description": "Composite prediction certainty combining margin between top candidates, multi-signal consensus, and input completeness."
-      },
-      "governance_mode": {
-        "type": "string",
-        "enum": [
-          "individual",
-          "neighborhood_zip4_block_group"
-        ],
-        "description": "Governance mode applied to the record based on state privacy laws and advertising platform rules."
+        "description": "Overall reliability score (0.0 to 1.0) for filtering and ranking records, reflecting how complete the input was, how strongly the #1 pick leads #2, and whether name and neighborhood signals agreed."
       }
     }
   }

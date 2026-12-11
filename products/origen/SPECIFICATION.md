@@ -25,35 +25,40 @@ Legacy providers collapse diverse communities into coarse top-level labels. Orig
 
 ### Input Fields (`input_record`)
 
+Origen accepts 12 standardized input columns and resolves geographic context using strict **3-tier location precedence**:
+1. **`point`**: Used directly when a pre-geocoded geospatial point is provided (skips street geocoding).
+2. **`latitude` + `longitude`**: Converted directly when valid coordinates are supplied (ignoring `(0, 0)` and out-of-range values).
+3. **Street Address (`address_1`, `address_2`, `city`, `state`, `zip`)**: Resolves rooftop or ZIP-level context when coordinates are omitted, falling back cleanly to primary `city` + `state` when `zip` is missing.
+
 | Field | Required | Description |
 | :--- | :---: | :--- |
 | `row_id` | Recommended | Your record identifier, echoed unchanged in every output row for deterministic joins. |
+| `point` | Optional | Pre-geocoded geospatial point (Tier 1 location precedence; bypasses street geocoding when present). |
+| `latitude` | Optional | WGS84 latitude (Tier 2 location precedence alongside `longitude` when `point` is omitted). |
+| `longitude` | Optional | WGS84 longitude (Tier 2 location precedence alongside `latitude` when `point` is omitted). |
+| `address_1` | Conditional | Street address line used for Tier 3 neighborhood demographic and commercial context resolution. |
+| `address_2` | Optional | Apartment, unit, or suite line. |
+| `city` | Optional | City name (paired with `state` as fallback when `zip` is omitted). |
+| `state` | Recommended | Two-letter U.S. state code (for example, `FL`, `TX`, `NY`). Controls automated state-level privacy governance. |
+| `zip` | Conditional | 5-digit U.S. ZIP code (normalized automatically across ZIP and ZIP+4 formats). |
 | `first_name` | Conditional | Given name. Normalized automatically across common spelling and punctuation variants. |
 | `middle_name` | Optional | Middle name or initial used to strengthen disambiguation between overlapping heritage signals. |
 | `last_name` | Conditional | Family surname. Compound and hyphenated surnames are supported. |
-| `address_1` | Conditional | Street address used to resolve local demographic and commercial neighborhood context. |
-| `address_2` | Optional | Apartment, unit, or suite line. |
-| `city` | Optional | City name. |
-| `state` | Recommended | Two-letter U.S. state code (for example, `FL`, `TX`, `NY`). Controls automated state-level privacy governance. |
-| `zip` | Conditional | 5-digit U.S. ZIP code (or ZIP+4 when operating in neighborhood governance mode). |
-| `latitude` | Optional | Pre-geocoded WGS84 latitude (used alongside `longitude` when street geocoding is skipped). |
-| `longitude` | Optional | Pre-geocoded WGS84 longitude (used alongside `latitude` when street geocoding is skipped). |
 
 ### Output Fields (`output_record`)
 
 | Field | Type | Description |
 | :--- | :--- | :--- |
 | `row_id` | `string` | Caller correlation identifier echoed unchanged. |
+| `race` | `string` | Assigned federal OMB macro category (`White`, `Black`, `Hispanic`, `Asian`, `AIAN`, `NHPI`, `Two or More Races`, `Other`). |
 | `cultural_affinity_group` | `string` | Macro cultural group across the 16 heritage categories. |
 | `cultural_affinity` | `string` | Primary cultural affinity prediction (across 115 commercial affinities / 148 origins). |
 | `cultural_affinity_secondary` | `string` | Secondary ranked affinity candidate when secondary evidence is present. |
 | `country_of_origin` | `string` | Heritage country or territory corresponding to the primary affinity. |
 | `language` | `string` | Preferred spoken language (`43` cleared commercial languages across `66` modeled languages). |
-| `top1_prob` | `number` | Calibrated posterior probability (`0.0` to `1.0`) for the primary affinity. |
-| `top2_prob` | `number` | Calibrated posterior probability (`0.0` to `1.0`) for the secondary affinity candidate. |
-| `confidence_score` | `number` | Composite confidence score blending candidate margin, signal agreement, and input completeness. |
-| `governance_mode` | `string` | Privacy mode applied to the record (`individual` or `neighborhood_zip4_block_group`). |
-
+| `top1_prob` | `number` | Estimated likelihood (`0.0` to `1.0`) that the primary `cultural_affinity` is the best match (for example, `0.78` = 78% likelihood). |
+| `top2_prob` | `number` | Estimated likelihood (`0.0` to `1.0`) for the runner-up `cultural_affinity_secondary`. Useful alongside `top1_prob` to tell a clear winner from a close call. |
+| `confidence_score` | `number` | Overall reliability score (`0.0` to `1.0`) for filtering and ranking records, reflecting how complete the input was, how strongly the #1 pick leads #2, and whether name and neighborhood signals agreed. |
 ---
 
 ## 3. Cultural Affinity & Language Taxonomy
