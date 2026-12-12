@@ -14,7 +14,7 @@ Legacy providers collapse diverse communities into coarse top-level labels. Orig
 
 ### Modeling Scale & Signal Depth
 - **225K+** scored name and linguistic signals across global naming traditions
-- **8M+** U.S. micro-neighborhood priors
+- **8M+** U.S. micro-neighborhood profiles
 - **100+** cultural commercial venue categories supporting local enclave context
 - **123** commercially substantial cultural affinities across **16** macro cultural groups (**148** modeled origins)
 - **50+** preferred spoken languages (**56** cleared named languages across **66** modeled languages)
@@ -56,7 +56,7 @@ Every combination returns a scored row (the engine never drops rows), with `conf
 | **Name + `point`, `latitude`/`longitude`, or `address_1` + `zip`** *(or `address_1` + `city` + `state`)* | Full scoring: name priors combined with exact micro-neighborhood demographic and commercial venue context. | **Highest** |
 | **Name + `zip` (or `city` + `state` alone)** | Resolves to the ZIP centroid and combines with name priors. | **High** |
 | **Name only (`first_name` + `last_name`, or `full_name`)** | Skips geography cleanly and scores from name priors alone (optional `middle_name` strengthens disambiguation). | **Moderate** |
-| **Location only (`point`, coordinates, address + `zip`, or `zip`)** | Scores from the neighborhood demographic and commercial venue prior alone (no individual name signal). | **Lower** |
+| **Location only (`point`, coordinates, address + `zip`, or `zip`)** | Scores from the neighborhood demographic and commercial venue profile alone (no individual name signal). | **Lower** |
 | **No name and no resolvable location** | Does not error; returns national baseline with `confidence_score = 0.0500` so callers can filter out unscorable rows cleanly. | **Floor (`0.05`)** |
 
 ### Output Fields (`output_record`)

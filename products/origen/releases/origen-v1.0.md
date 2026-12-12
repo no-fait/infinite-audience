@@ -9,7 +9,7 @@
 ### Release Highlights
 **Origen by Infinite Audience v1.0** launches our standalone first-party cultural affinity and preferred spoken language data processor.
 
-- **16 Macro Cultural Groups & 123 Commercial Affinities:** Moves past broad demographic buckets with calibrated cultural affinities (from 148 modeled origins) powered by 225K+ name and linguistic signals, 8M+ U.S. micro-neighborhood priors, and 100+ cultural commercial venue categories.
+- **16 Macro Cultural Groups & 123 Commercial Affinities:** Moves past broad demographic buckets with calibrated cultural affinities (from 148 modeled origins) powered by 225K+ name and linguistic signals, 8M+ U.S. micro-neighborhood profiles, and 100+ cultural commercial venue categories.
 - **50+ Preferred Languages (`56` Cleared):** Identifies preferred spoken language for localized creative personalization across U.S. markets.
 - **Flexible Name & Location Inputs:** Accepts 12 core signals (`point`, coordinates, or street address + parsed names) plus an optional `full_name` column with automatic `"Last, First Middle"`, honorific, suffix, compound/hyphenated surname, and retained maiden middle-name support.
 - **Works Within the Infinite Audience Platform:** Delivered through the [Infinite Audience Platform](https://github.com/no-fait/infinite-audience/tree/main/products/infinite-audience-platform), whose independent releases and OpenAPI contract govern API and workflow delivery.
