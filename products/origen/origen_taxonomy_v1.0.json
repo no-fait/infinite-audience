@@ -1,19 +1,12 @@
 {
   "version": "1.0",
   "summary": {
+    "scope": "first_party_data_processor",
     "macro_cultural_groups": 16,
     "commercial_cultural_affinities": 123,
     "engine_total_origins": 148,
     "commercial_languages": 56,
-    "engine_modeled_languages": 66,
-    "delivery_surfaces": [
-      "Bulk File Batch via API",
-      "MCP Server & AI Agents"
-    ],
-    "privacy_safe_neighborhood_modes": [
-      "ZIP+4",
-      "Census Block Group"
-    ]
+    "engine_modeled_languages": 66
   },
   "macro_groups": [
     {

@@ -5,7 +5,7 @@
 [![Cultural Affinities](https://img.shields.io/badge/Cultural_Affinities-123-purple.svg)](#-taxonomy-scale)
 [![Languages](https://img.shields.io/badge/Languages-50+-cyan.svg)](#-taxonomy-scale)
 
-Official public specification, machine-readable schemas, taxonomy catalog, and release notes for **Origen by Infinite Audience**: precision cultural affinity and preferred language intelligence delivered with built-in state privacy and ad-platform governance.
+Official public specification, machine-readable schemas, taxonomy catalog, and release notes for **Origen by Infinite Audience**: the standalone first-party cultural affinity and preferred spoken language data processor running within the **[Infinite Audience Platform](../infinite-audience-platform/README.md)**.
 
 ---
 
@@ -13,8 +13,8 @@ Official public specification, machine-readable schemas, taxonomy catalog, and r
 
 - **Beyond Coarse Buckets:** Resolves **123** commercially substantial cultural affinities across **16** macro cultural groups (with **148** modeled origins) instead of broad monolithic labels.
 - **Linguistic & Neighborhood Context:** Combines name intelligence with neighborhood demographic and commercial context (such as cultural restaurants, bakeries, and specialty grocers) plus **50+** preferred spoken languages (**56** cleared commercial languages).
-- **Privacy & Platform Ready:** Respects all state privacy laws and pairs individual workflows with privacy-safe **ZIP+4 and Census Block Group neighborhood affinities** for restricted states and advertising platforms.
-- **Built for Batch & Agents:** Delivered via **Bulk File Batch via API** and **MCP Server & AI Agents**.
+- **First-Party Processor Scope:** Scores customer-supplied records under customer authorization while respecting all state privacy laws and customer opt-out/deletion workflows. Third-party audience distribution, automated state suppression, and privacy-safe neighborhood cohorts live in the **[Infinite Audience Graph](../infinite-audience-graph/README.md)**.
+- **Works Within the Platform:** API endpoints, asynchronous batch execution, authentication, and agent transport are governed independently by the **[Infinite Audience Platform](../infinite-audience-platform/README.md)**.
 
 ---
 
@@ -23,7 +23,6 @@ Official public specification, machine-readable schemas, taxonomy catalog, and r
 - **16** Macro Cultural Groups
 - **123** Commercially Substantial Cultural Affinities (from 148 modeled origins)
 - **56** Cleared Spoken Languages (66 modeled languages)
-- **2** Delivery Surfaces: Bulk File Batch via API and MCP Server & AI Agents
 
 ---
 
@@ -31,7 +30,9 @@ Official public specification, machine-readable schemas, taxonomy catalog, and r
 
 - **[Product Page](https://infiniteaudience.ai/origen)**: Origen by Infinite Audience product overview and governance architecture.
 - **[Cultural Affinities Catalog](https://infiniteaudience.ai/audiences/cultural-affinities)**: Browse all 16 macro groups, 123 cultural affinities, and 50+ preferred languages.
-- **[Specification](SPECIFICATION.md)**: Complete v1.0 baseline specification covering input/output contracts, signal scale, delivery surfaces, and privacy governance.
+- **[Specification](SPECIFICATION.md)**: Complete v1.0 baseline specification covering input/output contracts, signal scale, platform integration, and first-party privacy governance.
+- **[Infinite Audience Platform](../infinite-audience-platform/README.md)**: Independent API specification and delivery platform governing Origen execution workflows.
+- **[Infinite Audience Graph](../infinite-audience-graph/README.md)**: Third-party U.S. consumer identity graph, state-suppressed attributes, and privacy-safe neighborhood audience cohorts.
 - **[Changelog](CHANGELOG.md)**: Running version history across Origen releases.
 - **[Latest Release Notes](releases/origen-v1.0.md)**: Official release notes for `origen-v1.0`.
 

@@ -3,7 +3,7 @@
   "title": "Origen by Infinite Audience Input and Output Contract",
   "version": "1.0",
   "type": "object",
-  "description": "Public contract covering the 12 core input signals plus optional full_name (with 3-tier location precedence: point -> latitude/longitude -> street address, plus automatic full-name parsing precedence) and 10 structured cultural affinity, linguistic preference, race, and certainty fields returned per record.",
+  "description": "Public first-party data processor contract covering the 12 core input signals plus optional full_name (with 3-tier location precedence: point -> latitude/longitude -> street address, plus automatic full-name parsing precedence) and 10 structured cultural affinity, linguistic preference, race, and certainty fields returned per record.",
   "input_record": {
     "type": "object",
     "additionalProperties": true,
@@ -65,7 +65,7 @@
           "string",
           "null"
         ],
-        "description": "Two-letter U.S. state abbreviation (for example, FL, TX, NY). Used for state-level privacy governance and city/state fallback."
+        "description": "Two-letter U.S. state abbreviation (for example, FL, TX, NY). Used for Tier 3 address normalization and city/state fallback geolocation."
       },
       "zip": {
         "type": [
