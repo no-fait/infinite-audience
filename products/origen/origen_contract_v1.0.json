@@ -7,11 +7,14 @@
   "input_record": {
     "type": "object",
     "additionalProperties": true,
+    "required": [
+      "row_id"
+    ],
     "properties": {
       "row_id": {
         "type": "string",
         "minLength": 1,
-        "description": "Caller correlation identifier, returned unchanged so outputs join cleanly back to source records."
+        "description": "Required caller correlation identifier, returned unchanged so outputs join cleanly back to source records."
       },
       "point": {
         "type": [
@@ -44,7 +47,7 @@
           "string",
           "null"
         ],
-        "description": "Street address line used for Tier 3 neighborhood demographic and commercial context resolution."
+        "description": "Street address line used for Tier 3 neighborhood demographic and commercial context resolution. Pair with zip (or city and state) to geocode reliably."
       },
       "address_2": {
         "type": [

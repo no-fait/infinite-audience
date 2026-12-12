@@ -3,8 +3,8 @@
   "source_repository": "no-fait/data-products",
   "source_revision": "d4a8e1e279da58dff5e051788c6f7b7fe826ea31",
   "files": {
-    "SPECIFICATION.md": "1435bb609e35e91164fea6b7b674f97ee31660ed59af91eb95c54b292ca4cd7a",
-    "origen_contract_v1.0.json": "b8e0594a57fe7c0b9cb4176c0c4d85db3993b8ca989c534ae9b07654cdb1a3fa",
+    "SPECIFICATION.md": "04c06b05bbab4743daaac8a71e33cf8b5ecdbaba3202fbdfad69bef566291681",
+    "origen_contract_v1.0.json": "2feae5abad375711881d077a5c0659a186d4a20cf2f9aac8d72210d6d714f7b9",
     "origen_taxonomy_v1.0.json": "6a566c650abff2e2705e72f8cf0110e74d7a1ffb872c31e57c108359d7315915",
     "releases/origen-v1.0.md": "0e085c0bea86c36e2c3b492ca82181690ced4cb8693477ac3632e5c9cf7461e8",
     "verify-origen-release.py": "2d311d38af8f155a875b929fd65b8aca2f7b71a2da5f3edead5db9f94b02ce6e"

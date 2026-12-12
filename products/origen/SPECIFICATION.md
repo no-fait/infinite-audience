@@ -31,21 +31,33 @@ Origen accepts 12 core input columns plus an optional 13th `full_name` column, r
 3. **Street Address (`address_1`, `address_2`, `city`, `state`, `zip`)** (Tier 3 location): Resolves rooftop or ZIP-level context when coordinates are omitted, falling back cleanly to primary `city` + `state` when `zip` is missing.
 4. **Name Precedence (`first_name` / `last_name` -> `full_name`)**: Explicit `first_name` and `last_name` always take precedence. When both are blank or omitted and `full_name` is provided, Origen parses `full_name` automatically (including `"Last, First Middle"`, honorifics like `Dr.` / `Mrs.`, suffixes like `Jr.` / `III`, and compound surnames). Retained maiden middle names and hyphenated surnames are evaluated directly during scoring.
 
-| Field | Required | Description |
-| :--- | :---: | :--- |
-| `row_id` | Recommended | Your record identifier, echoed unchanged in every output row for deterministic joins. |
-| `point` | Optional | Pre-geocoded geospatial point (Tier 1 location precedence; bypasses street geocoding when present). |
-| `latitude` | Optional | WGS84 latitude (Tier 2 location precedence alongside `longitude` when `point` is omitted). |
-| `longitude` | Optional | WGS84 longitude (Tier 2 location precedence alongside `latitude` when `point` is omitted). |
-| `address_1` | Conditional | Street address line used for Tier 3 neighborhood demographic and commercial context resolution. |
-| `address_2` | Optional | Apartment, unit, or suite line. |
-| `city` | Optional | City name (paired with `state` as fallback when `zip` is omitted). |
-| `state` | Recommended | Two-letter U.S. state code (for example, `FL`, `TX`, `NY`). Used for Tier 3 address normalization and city/state fallback geolocation. |
-| `zip` | Conditional | 5-digit U.S. ZIP code (normalized automatically across ZIP and ZIP+4 formats). |
-| `first_name` | Conditional | Given name. Normalized automatically across common spelling and punctuation variants. |
-| `middle_name` | Optional | Middle name, initial, or retained maiden surname used to strengthen disambiguation between overlapping heritage signals. |
-| `last_name` | Conditional | Family surname. Compound and hyphenated surnames are supported. |
-| `full_name` | Optional | Unparsed full name (13th optional input column). Parsed automatically when both `first_name` and `last_name` are omitted (supporting `"Last, First Middle"`, honorifics, suffixes, and compound surnames). |
+| Field | Description |
+| :--- | :--- |
+| `row_id` | Required. Your record identifier, echoed unchanged in every output row for deterministic joins. |
+| `point` | Pre-geocoded geospatial point (Tier 1 location precedence; bypasses street geocoding when present). |
+| `latitude` | WGS84 latitude (Tier 2 location precedence alongside `longitude` when `point` is omitted). |
+| `longitude` | WGS84 longitude (Tier 2 location precedence alongside `latitude` when `point` is omitted). |
+| `address_1` | Street address line used for Tier 3 neighborhood demographic and commercial context resolution. Pair with `zip` (or `city` + `state`) to geocode reliably. |
+| `address_2` | Apartment, unit, or suite line. |
+| `city` | City name (paired with `state` as fallback when `zip` is omitted). |
+| `state` | Two-letter U.S. state code (for example, `FL`, `TX`, `NY`). Used for Tier 3 address normalization and city/state fallback geolocation. |
+| `zip` | 5-digit U.S. ZIP code (normalized automatically across ZIP and ZIP+4 formats). |
+| `first_name` | Given name. Normalized automatically across common spelling and punctuation variants. |
+| `middle_name` | Middle name, initial, or retained maiden surname used to strengthen disambiguation between overlapping heritage signals. |
+| `last_name` | Family surname. Compound and hyphenated surnames are supported. |
+| `full_name` | Unparsed full name (optional 13th input column). Parsed automatically when both `first_name` and `last_name` are omitted (supporting `"Last, First Middle"`, honorifics, suffixes, and compound surnames). |
+
+### What Signals Produce Results
+
+Every combination returns a scored row (the engine never drops rows), with `confidence_score` scaling automatically based on which signals were present:
+
+| Signal Combination | What Happens | Relative Confidence |
+| :--- | :--- | :---: |
+| **Name + `point`, `latitude`/`longitude`, or `address_1` + `zip`** *(or `address_1` + `city` + `state`)* | Full scoring: name priors combined with exact micro-neighborhood demographic and commercial venue context. | **Highest** |
+| **Name + `zip` (or `city` + `state` alone)** | Resolves to the ZIP centroid and combines with name priors. | **High** |
+| **Name only (`first_name` + `last_name`, or `full_name`)** | Skips geography cleanly and scores from name priors alone (optional `middle_name` strengthens disambiguation). | **Moderate** |
+| **Location only (`point`, coordinates, address + `zip`, or `zip`)** | Scores from the neighborhood demographic and commercial venue prior alone (no individual name signal). | **Lower** |
+| **No name and no resolvable location** | Does not error; returns national baseline with `confidence_score = 0.0500` so callers can filter out unscorable rows cleanly. | **Floor (`0.05`)** |
 
 ### Output Fields (`output_record`)
 
