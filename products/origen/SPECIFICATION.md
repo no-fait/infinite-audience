@@ -1,7 +1,7 @@
-# Origen by Infinite Audience: Specification (v1.0.1)
+# Origen by Infinite Audience: Specification (v1.0)
 
-**Product Specification:** v1.0.1 (independent of Platform API and Graph versions; the [Infinite Audience Platform](../infinite-audience-platform/README.md) OpenAPI contract governs API requests and responses)  
-**Release Tag:** `origen-v1.0.1`  
+**Product Specification:** v1.0 Baseline (independent of Platform API and Graph versions; the [Infinite Audience Platform](../infinite-audience-platform/README.md) OpenAPI contract governs API requests and responses)  
+**Release Tag:** `origen-v1.0`  
 **Product Directory:** `products/origen/`  
 
 ---
