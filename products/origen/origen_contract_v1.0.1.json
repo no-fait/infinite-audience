@@ -1,9 +1,9 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "title": "Origen by Infinite Audience Input and Output Contract",
-  "version": "1.0",
+  "version": "1.0.1",
   "type": "object",
-  "description": "Public first-party data processor contract covering the 12 core input signals plus optional full_name (with 3-tier location precedence: point -> latitude/longitude -> street address, plus automatic full-name parsing precedence) and 10 structured cultural affinity, linguistic preference, race, and certainty fields returned per record.",
+  "description": "Public first-party data processor contract covering the 12 core input signals plus optional full_name (with 3-tier location precedence: point -> latitude/longitude -> street address, plus automatic full-name parsing precedence) and 11 structured cultural affinity, linguistic preference, race, religious heritage affinity, and certainty fields returned per record.",
   "input_record": {
     "type": "object",
     "additionalProperties": true,
@@ -116,6 +116,7 @@
       "cultural_affinity",
       "country_of_origin",
       "language",
+      "religion",
       "top1_prob",
       "top2_prob",
       "confidence_score"
@@ -177,6 +178,13 @@
           "null"
         ],
         "description": "Predicted preferred spoken language (56 commercially substantial cleared languages across 66 modeled languages)."
+      },
+      "religion": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Predicted religious heritage affinity returned uniformly within customer-authorized first-party processor exports."
       },
       "top1_prob": {
         "type": [

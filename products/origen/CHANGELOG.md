@@ -2,6 +2,21 @@
 
 All notable releases, contract additions, and taxonomy updates for Origen by Infinite Audience are documented here.
 
+## [Origen by Infinite Audience v1.0.1] - December 13, 2026
+
+**Release Tag:** `origen-v1.0.1` | **Specification:** v1.0.1
+
+### First-Party Output Contract Alignment (`11` Columns)
+- **Uniform `religion` Output Field Documented:** Added `religion` (`string | null`) directly after `language` in `SPECIFICATION.md` and `origen_contract_v1.0.1.json` so customer-authorized first-party batch processor exports match the public contract 1:1 (`11` output fields including `row_id`).
+- **Updated Versioned Schemas:** Published `origen_contract_v1.0.1.json` and `origen_taxonomy_v1.0.1.json` (`16` macro cultural groups, `123` commercial affinities, and `56` cleared languages unchanged).
+
+### Release Assets
+- `origen_contract_v1.0.1.json`: JSON Schema for input and 11-column output records.
+- `origen_taxonomy_v1.0.1.json`: Machine-readable catalog of 16 macro groups, 123 commercial affinities, and 56 cleared languages.
+- `SPECIFICATION.md`: Complete standalone v1.0.1 specification.
+
+---
+
 ## [Origen by Infinite Audience v1.0] - December 10, 2026
 
 **Release Tag:** `origen-v1.0` | **Specification:** v1.0 Baseline

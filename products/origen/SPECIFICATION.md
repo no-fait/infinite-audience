@@ -1,7 +1,7 @@
-# Origen by Infinite Audience: Specification (v1.0)
+# Origen by Infinite Audience: Specification (v1.0.1)
 
-**Product Specification:** v1.0 Baseline (independent of Platform API and Graph versions; the [Infinite Audience Platform](../infinite-audience-platform/README.md) OpenAPI contract governs API requests and responses)  
-**Release Tag:** `origen-v1.0`  
+**Product Specification:** v1.0.1 (independent of Platform API and Graph versions; the [Infinite Audience Platform](../infinite-audience-platform/README.md) OpenAPI contract governs API requests and responses)  
+**Release Tag:** `origen-v1.0.1`  
 **Product Directory:** `products/origen/`  
 
 ---
@@ -70,6 +70,7 @@ Every combination returns a scored row (the engine never drops rows), with `conf
 | `cultural_affinity_secondary` | `string` | Secondary ranked affinity candidate when secondary evidence is present. |
 | `country_of_origin` | `string` | Heritage country or territory corresponding to the primary affinity. |
 | `language` | `string` | Preferred spoken language (`56` cleared commercial languages across `66` modeled languages). |
+| `religion` | `string` | Predicted religious heritage affinity returned uniformly within customer-authorized first-party processor exports. |
 | `top1_prob` | `number` | Estimated likelihood (`0.0` to `1.0`) that the primary `cultural_affinity` is the best match (for example, `0.78` = 78% likelihood). |
 | `top2_prob` | `number` | Estimated likelihood (`0.0` to `1.0`) for the runner-up `cultural_affinity_secondary`. Useful alongside `top1_prob` to tell a clear winner from a close call. |
 | `confidence_score` | `number` | Overall reliability score (`0.0` to `1.0`) for filtering and ranking records, reflecting how complete the input was, how strongly the #1 pick leads #2, and whether name and neighborhood signals agreed. |
