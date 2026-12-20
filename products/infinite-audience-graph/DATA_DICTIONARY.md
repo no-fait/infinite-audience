@@ -1,6 +1,6 @@
 # Infinite Audience Graph — Data Dictionary
 
-**Version:** `v1.5.4.0` | **Generated:** November 25, 2026 | **Total Attributes:** 549
+**Version:** `v1.6.5.0` | **Generated:** December 19, 2026 | **Total Attributes:** 582
 
 This data dictionary provides comprehensive field definitions, data types, entity levels, PII classifications, and value mappings for the Infinite Audience Graph (IAG).
 
@@ -10,13 +10,13 @@ This data dictionary provides comprehensive field definitions, data types, entit
 
 - [Identity](#identity) (17 attributes)
 - [Audiences & Segments](#audiences--segments) (3 attributes)
-- [Demographics & Household](#demographics--household) (11 attributes)
+- [Demographics & Household](#demographics--household) (15 attributes)
 - [Financial & Property](#financial--property) (9 attributes)
 - [Professional](#professional) (6 attributes)
 - [Media & Behavioral](#media--behavioral) (12 attributes)
 - [Geography](#geography) (13 attributes)
 - [Land Context](#land-context) (23 attributes)
-- [Census Demographics & Socioeconomic](#census-demographics--socioeconomic) (243 attributes)
+- [Census Demographics & Socioeconomic](#census-demographics--socioeconomic) (272 attributes)
 - [Health](#health) (40 attributes)
 - [Environment & Risk](#environment--risk) (10 attributes)
 - [Economic Indicators](#economic-indicators) (17 attributes)
@@ -76,8 +76,12 @@ This data dictionary provides comprehensive field definitions, data types, entit
 | `has_children` | `BOOL` | Household | No | Indicates whether children reside within the household. | - |
 | `children_age_ranges` | `ARRAY<STRING>` | Household | No | Child age ranges present in the household (e.g., Under 6, 6-10, 11-15, 16-17) | `Under 6`: Under 6<br>`6-10`: 6–10<br>`11-15`: 11–15<br>`16-17`: 16–17 |
 | `number_of_children` | `STRING` | Household | No | Number of children in household (1 - 2, 3 - 5, 6+) | `1 - 2`: 1 – 2<br>`3 - 5`: 3 – 5<br>`6+`: 6+ |
+| `cultural_affinity` | `STRING` | Individual | No | Origen inferred cultural affinity across 148 origins for active consumers. Automatically masked in 21 states with sensitive personal information (SPI) restrictions and governed under California DROP and Limit-SPI controls; available exclusively for compliant, governance-approved use cases. | - |
+| `cultural_affinity_group` | `STRING` | Individual | No | Origen macro cultural affinity group across 16 cultural regions for active consumers. Automatically masked in 21 states with sensitive personal information (SPI) restrictions and governed under California DROP and Limit-SPI controls; available exclusively for compliant, governance-approved use cases. | - |
 | `has_adult_children` | `BOOL` | Individual | No | Indicates whether the individual is a parent of grown adult children (age 18+), either living at home or living independently. | - |
 | `is_single_parent` | `BOOL` | Household | No | Indicates whether the household is led by a single parent. | - |
+| `language_preference` | `STRING` | Individual | No | Origen predicted primary home language preference across all 50 U.S. states. | - |
+| `race` | `STRING` | Individual | No | Origen inferred primary race/ethnicity across 8 categories (White, Hispanic, Black, Asian, AIAN, NHPI, Two or More Races, Other) for active consumers. Automatically masked in 21 states with sensitive personal information (SPI) restrictions and governed under California DROP and Limit-SPI controls; excluded from Housing, Employment, and Credit (HEC) and general-audience ad targeting. | `White`: White<br>`Hispanic`: Hispanic<br>`Black`: Black<br>`Asian`: Asian<br>`AIAN`: American Indian / Alaska Native<br>`NHPI`: Native Hawaiian / Pacific Islander<br>`Two or More Races`: Two or More Races<br>`Other`: Other |
 
 ---
 
@@ -126,7 +130,7 @@ This data dictionary provides comprehensive field definitions, data types, entit
 | `shopper_segment` | `STRING` | Individual | No | Shopper segment persona category (e.g. Trendsetter, Bargain Hunter) | `Quality Seeker`: Quality Seeker<br>`Deal Seeker`: Deal Seeker<br>`Straightforward`: Straightforward<br>`Traditional`: Traditional<br>`Offline`: Offline |
 | `tech_attitude_score` | `INT64` | Individual | No | Technology adoption attitude score (1-5 = low to high) | `1`: 1 – Very Low Tech<br>`2`: 2 – Low Tech<br>`3`: 3 – Moderate<br>`4`: 4 – High Tech<br>`5`: 5 – Very High Tech |
 | `interests` | `ARRAY<STRING>` | Individual | No | True hobbies and specific topic interests (e.g., photography, crafts_and_sewing, cooking_and_gourmet) | `accessories`: Accessories<br>`american_history`: American History<br>`audio`: Audio<br>`automotive`: Automotive<br>`aviation`: Aviation<br>`bargain_shopping`: Bargain Shopping<br>`baseball`: Baseball<br>`basketball`: Basketball<br>... (+70 more) |
-| `behavioral_propensities` | `ARRAY<STRING>` | Individual | No | High-propensity transactional and life-event signals (e.g., heavy_credit_card_user, subscription_boxes, online_shopping) | `auto_insurance`: Auto Insurance<br>`credit_repair`: Credit Repair<br>`credit_report`: Credit Report<br>`education_seeker`: Education Seeker<br>`food_delivery`: Food Delivery<br>`health_insurance`: Health Insurance<br>`heavy_credit_card_user`: Heavy Credit Card User<br>`home_office`: Home Office<br>... (+8 more) |
+| `behavioral_propensities` | `ARRAY<STRING>` | Individual | No | High-propensity transactional and life-event signals (e.g., heavy_credit_card_user, subscription_buyers, online_shopping) | `auto_insurance`: Auto Insurance<br>`credit_repair`: Credit Repair<br>`credit_report`: Credit Report<br>`education_seeker`: Education Seeker<br>`food_delivery`: Food Delivery<br>`health_insurance`: Health Insurance<br>`heavy_credit_card_user`: Heavy Credit Card User<br>`home_office`: Home Office<br>... (+8 more) |
 | `charitable_donation_causes` | `ARRAY<STRING>` | Individual | No | Causes the person has donated to (e.g., PBS, Arts, Environment, Health) | `Arts`: Arts<br>`Education`: Education<br>`Environment`: Environment<br>`Health`: Health<br>`Non-Religious`: Non-Religious<br>`NPR`: NPR<br>`PBS`: PBS<br>`Politics`: Politics<br>... (+1 more) |
 | `is_gamer` | `BOOL` | Individual | No | Video game enthusiast. | - |
 
@@ -295,8 +299,6 @@ This data dictionary provides comprehensive field definitions, data types, entit
 | `acs_households_public_asst_or_food_stamps_rate` | `FLOAT64` | Census_Tract | No | P: households_public_asst_or_food_stamps / households | - |
 | `acs_households_retirement_income_rate` | `FLOAT64` | Census_Tract | No | P: households_retirement_income / households | - |
 | `acs_housing_built_1939_or_earlier_rate` | `FLOAT64` | Census_Tract | No | P: housing_built_1939_or_earlier / housing_units | - |
-| `acs_housing_built_2000_to_2004_rate` | `FLOAT64` | Census_Tract | No | P: housing_built_2000_to_2004 / housing_units | - |
-| `acs_housing_built_2005_or_later_rate` | `FLOAT64` | Census_Tract | No | P: housing_built_2005_or_later / housing_units | - |
 | `acs_housing_units` | `FLOAT64` | Census_Tract | No | Raw: tract total housing units | - |
 | `acs_housing_units_renter_occupied_rate` | `FLOAT64` | Census_Tract | No | P: housing_units_renter_occupied / housing_units | - |
 | `acs_in_grades_1_to_4_rate` | `FLOAT64` | Census_Tract | No | P: in_grades_1_to_4 / population_3_years_over | - |
@@ -428,6 +430,37 @@ This data dictionary provides comprehensive field definitions, data types, entit
 | `acs_white_pop_rate` | `FLOAT64` | Census_Tract | No | P: white_pop / total_pop | - |
 | `acs_worked_at_home_rate` | `FLOAT64` | Census_Tract | No | P: worked_at_home / workers_16_and_over | - |
 | `acs_workers_16_and_over` | `FLOAT64` | Census_Tract | No | Raw: workers 16 and over | - |
+| `acs_bachelors_arts_humanities_rate` | `FLOAT64` | Census_Tract | No | P: Bachelor's degree holders in Literature/Languages, Liberal Arts/History, Visual/Performing Arts, Communications, or Other / bachelors_degree_or_higher_pop (ACS B15012_(012..016) / B15012_001E, Block Group w/ Tract fallback) | - |
+| `acs_bachelors_business_rate` | `FLOAT64` | Census_Tract | No | P: Bachelor's degree holders in Business / bachelors_degree_or_higher_pop (ACS B15012_010E / B15012_001E, Block Group w/ Tract fallback) | - |
+| `acs_bachelors_education_rate` | `FLOAT64` | Census_Tract | No | P: Bachelor's degree holders in Education / bachelors_degree_or_higher_pop (ACS B15012_011E / B15012_001E, Block Group w/ Tract fallback) | - |
+| `acs_bachelors_health_science_related_rate` | `FLOAT64` | Census_Tract | No | P: Bachelor's degree holders in Science and Engineering Related Fields (incl. Nursing/Health) / bachelors_degree_or_higher_pop (ACS B15012_009E / B15012_001E, Block Group w/ Tract fallback) | - |
+| `acs_bachelors_psychology_social_sci_rate` | `FLOAT64` | Census_Tract | No | P: Bachelor's degree holders in Psychology or Social Sciences / bachelors_degree_or_higher_pop (ACS B15012_(005+006) / B15012_001E, Block Group w/ Tract fallback) | - |
+| `acs_bachelors_stem_rate` | `FLOAT64` | Census_Tract | No | P: Bachelor's degree holders in Computers/Math, Bio/Ag, Physical Sciences, Engineering, or Multidisciplinary / bachelors_degree_or_higher_pop (ACS B15012_(002+003+004+007+008) / B15012_001E, Block Group w/ Tract fallback) | - |
+| `acs_broadband_internet_rate` | `FLOAT64` | Census_Tract | No | P: Households with broadband internet of any type / households (ACS B28002_004E / B28002_001E, Block Group w/ Tract fallback) | - |
+| `acs_cable_fiber_dsl_internet_rate` | `FLOAT64` | Census_Tract | No | P: Households with fixed broadband (cable, fiber optic, or DSL) / households (ACS B28002_007E / B28002_001E, Block Group w/ Tract fallback) | - |
+| `acs_cellular_only_internet_rate` | `FLOAT64` | Census_Tract | No | P: Households with cellular data plan and no other internet subscription / households (ACS B28002_006E / B28002_001E, Block Group w/ Tract fallback) | - |
+| `acs_desktop_or_laptop_rate` | `FLOAT64` | Census_Tract | No | P: Households with a desktop or laptop computer / households (ACS B28001_003E / B28001_001E, Block Group w/ Tract fallback) | - |
+| `acs_foreign_born_pop_rate` | `FLOAT64` | Census_Tract | No | P: Foreign-born population / total_pop (ACS B05002_013E / B05002_001E) | - |
+| `acs_health_ins_direct_purchase_only_rate` | `FLOAT64` | Census_Tract | No | P: Civilian noninstitutionalized population with direct-purchase health insurance only / civilian_noninstitutionalized_pop (ACS B27010_(005+021+037+054) / B27010_001E, Block Group w/ Tract fallback) | - |
+| `acs_health_ins_employer_only_rate` | `FLOAT64` | Census_Tract | No | P: Civilian noninstitutionalized population with employer-based health insurance only / civilian_noninstitutionalized_pop (ACS B27010_(004+020+036+053) / B27010_001E, Block Group w/ Tract fallback) | - |
+| `acs_health_ins_medicaid_means_tested_rate` | `FLOAT64` | Census_Tract | No | P: Civilian noninstitutionalized population with Medicaid or Medicare+Medicaid coverage / civilian_noninstitutionalized_pop (ACS B27010_(007+013+023+029+039+046+062) / B27010_001E, Block Group w/ Tract fallback) | - |
+| `acs_health_ins_medicare_rate` | `FLOAT64` | Census_Tract | No | P: Civilian noninstitutionalized population with Medicare coverage (alone or combined) / civilian_noninstitutionalized_pop (ACS B27010_(006+012+013+022+028+029+038+044+045+046+055+060+061+062) / B27010_001E, Block Group w/ Tract fallback) | - |
+| `acs_heating_fuel_electricity_rate` | `FLOAT64` | Census_Tract | No | P: Occupied housing units heated primarily by electricity / occupied_housing_units (ACS B25040_004E / B25040_001E, Block Group w/ Tract fallback) | - |
+| `acs_heating_fuel_oil_kerosene_rate` | `FLOAT64` | Census_Tract | No | P: Occupied housing units heated primarily by fuel oil or kerosene / occupied_housing_units (ACS B25040_005E / B25040_001E, Block Group w/ Tract fallback) | - |
+| `acs_heating_fuel_propane_rate` | `FLOAT64` | Census_Tract | No | P: Occupied housing units heated primarily by bottled, tank, or LP gas / occupied_housing_units (ACS B25040_003E / B25040_001E, Block Group w/ Tract fallback) | - |
+| `acs_heating_fuel_solar_rate` | `FLOAT64` | Census_Tract | No | P: Occupied housing units heated primarily by solar energy / occupied_housing_units (ACS B25040_008E / B25040_001E, Block Group w/ Tract fallback) | - |
+| `acs_heating_fuel_utility_gas_rate` | `FLOAT64` | Census_Tract | No | P: Occupied housing units heated primarily by utility gas / occupied_housing_units (ACS B25040_002E / B25040_001E, Block Group w/ Tract fallback) | - |
+| `acs_heating_fuel_wood_rate` | `FLOAT64` | Census_Tract | No | P: Occupied housing units heated primarily by wood / occupied_housing_units (ACS B25040_007E / B25040_001E, Block Group w/ Tract fallback) | - |
+| `acs_housing_built_2000_to_2009_rate` | `FLOAT64` | Census_Tract | No | P: housing_built_2000_to_2009 / housing_units (ACS B25034_004E / B25034_001E, Block Group w/ Tract fallback) | - |
+| `acs_housing_built_2010_to_2019_rate` | `FLOAT64` | Census_Tract | No | P: housing_built_2010_to_2019 / housing_units (ACS B25034_003E / B25034_001E, Block Group w/ Tract fallback) | - |
+| `acs_housing_built_2020_or_later_rate` | `FLOAT64` | Census_Tract | No | P: housing_built_2020_or_later / housing_units (ACS B25034_002E / B25034_001E, Block Group w/ Tract fallback) | - |
+| `acs_no_computer_rate` | `FLOAT64` | Census_Tract | No | P: Households with no computing device / households (ACS B28001_011E / B28001_001E, Block Group w/ Tract fallback) | - |
+| `acs_no_internet_access_rate` | `FLOAT64` | Census_Tract | No | P: Households with no internet access / households (ACS B28002_013E / B28002_001E, Block Group w/ Tract fallback) | - |
+| `acs_satellite_internet_rate` | `FLOAT64` | Census_Tract | No | P: Households with satellite internet service / households (ACS B28002_009E / B28002_001E, Block Group w/ Tract fallback) | - |
+| `acs_smartphone_only_device_rate` | `FLOAT64` | Census_Tract | No | P: Households with a smartphone and no other computing device / households (ACS B28001_006E / B28001_001E, Block Group w/ Tract fallback) | - |
+| `acs_smartphone_rate` | `FLOAT64` | Census_Tract | No | P: Households with a smartphone / households (ACS B28001_005E / B28001_001E, Block Group w/ Tract fallback) | - |
+| `acs_uninsured_pop_rate` | `FLOAT64` | Census_Tract | No | P: Civilian noninstitutionalized population with no health insurance coverage / civilian_noninstitutionalized_pop (ACS B27010_(017+033+050+066) / B27010_001E, Block Group w/ Tract fallback) | - |
+| `acs_veteran_pop_rate` | `FLOAT64` | Census_Tract | No | P: Civilian veterans aged 18+ / civilian_pop_18_over (ACS B21001_002E / B21001_001E, Block Group w/ Tract fallback) | - |
 | `usda_convenience_stores_per_1k` | `FLOAT64` | County | No | Number of convenience stores per 1,000 residents. | - |
 | `usda_grocery_stores_per_1k` | `FLOAT64` | County | No | Number of grocery stores per 1,000 residents. | - |
 | `usda_recreation_facilities_per_1k` | `FLOAT64` | County | No | Number of recreation and fitness facilities per 1,000 residents. | - |

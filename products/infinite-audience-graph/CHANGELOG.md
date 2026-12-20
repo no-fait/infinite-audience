@@ -2,6 +2,91 @@
 
 All notable releases, schema evolutions, and coverage changes for the Infinite Audience Graph are documented here.
 
+## [Infinite Audience Graph v1.6.5.0] - December 20, 2026
+
+**Release Tag:** `iag-v1.6.5.0` | **Vintage:** December 2026
+
+### 📊 Graph Scale
+- **Resolved Individuals:** **247,383,187** verified consumer profiles
+
+### 🆕 Added Attributes (35)
+- `cultural_affinity` (`STRING` • *Demographics & Household*): Origen inferred cultural affinity across 148 origins for active consumers. Automatically masked in 21 states with sensitive personal information (SPI) restrictions and governed under California DROP and Limit-SPI controls; available exclusively for compliant, governance-approved use cases.
+- `cultural_affinity_group` (`STRING` • *Demographics & Household*): Origen macro cultural affinity group across 16 cultural regions for active consumers. Automatically masked in 21 states with sensitive personal information (SPI) restrictions and governed under California DROP and Limit-SPI controls; available exclusively for compliant, governance-approved use cases.
+- `language_preference` (`STRING` • *Demographics & Household*): Origen predicted primary home language preference across all 50 U.S. states.
+- `race` (`STRING` • *Demographics & Household*): Origen inferred primary race/ethnicity across 8 categories (White, Hispanic, Black, Asian, AIAN, NHPI, Two or More Races, Other) for active consumers. Automatically masked in 21 states with sensitive personal information (SPI) restrictions and governed under California DROP and Limit-SPI controls; excluded from Housing, Employment, and Credit (HEC) and general-audience ad targeting.
+- `acs_bachelors_arts_humanities_rate` (`FLOAT64` • *Census Demographics & Socioeconomic*): P: Bachelor's degree holders in Literature/Languages, Liberal Arts/History, Visual/Performing Arts, Communications, or Other / bachelors_degree_or_higher_pop (ACS B15012_(012..016) / B15012_001E, Block Group w/ Tract fallback)
+- `acs_bachelors_business_rate` (`FLOAT64` • *Census Demographics & Socioeconomic*): P: Bachelor's degree holders in Business / bachelors_degree_or_higher_pop (ACS B15012_010E / B15012_001E, Block Group w/ Tract fallback)
+- `acs_bachelors_education_rate` (`FLOAT64` • *Census Demographics & Socioeconomic*): P: Bachelor's degree holders in Education / bachelors_degree_or_higher_pop (ACS B15012_011E / B15012_001E, Block Group w/ Tract fallback)
+- `acs_bachelors_health_science_related_rate` (`FLOAT64` • *Census Demographics & Socioeconomic*): P: Bachelor's degree holders in Science and Engineering Related Fields (incl. Nursing/Health) / bachelors_degree_or_higher_pop (ACS B15012_009E / B15012_001E, Block Group w/ Tract fallback)
+- `acs_bachelors_psychology_social_sci_rate` (`FLOAT64` • *Census Demographics & Socioeconomic*): P: Bachelor's degree holders in Psychology or Social Sciences / bachelors_degree_or_higher_pop (ACS B15012_(005+006) / B15012_001E, Block Group w/ Tract fallback)
+- `acs_bachelors_stem_rate` (`FLOAT64` • *Census Demographics & Socioeconomic*): P: Bachelor's degree holders in Computers/Math, Bio/Ag, Physical Sciences, Engineering, or Multidisciplinary / bachelors_degree_or_higher_pop (ACS B15012_(002+003+004+007+008) / B15012_001E, Block Group w/ Tract fallback)
+- `acs_broadband_internet_rate` (`FLOAT64` • *Census Demographics & Socioeconomic*): P: Households with broadband internet of any type / households (ACS B28002_004E / B28002_001E, Block Group w/ Tract fallback)
+- `acs_cable_fiber_dsl_internet_rate` (`FLOAT64` • *Census Demographics & Socioeconomic*): P: Households with fixed broadband (cable, fiber optic, or DSL) / households (ACS B28002_007E / B28002_001E, Block Group w/ Tract fallback)
+- `acs_cellular_only_internet_rate` (`FLOAT64` • *Census Demographics & Socioeconomic*): P: Households with cellular data plan and no other internet subscription / households (ACS B28002_006E / B28002_001E, Block Group w/ Tract fallback)
+- `acs_desktop_or_laptop_rate` (`FLOAT64` • *Census Demographics & Socioeconomic*): P: Households with a desktop or laptop computer / households (ACS B28001_003E / B28001_001E, Block Group w/ Tract fallback)
+- `acs_foreign_born_pop_rate` (`FLOAT64` • *Census Demographics & Socioeconomic*): P: Foreign-born population / total_pop (ACS B05002_013E / B05002_001E)
+- `acs_health_ins_direct_purchase_only_rate` (`FLOAT64` • *Census Demographics & Socioeconomic*): P: Civilian noninstitutionalized population with direct-purchase health insurance only / civilian_noninstitutionalized_pop (ACS B27010_(005+021+037+054) / B27010_001E, Block Group w/ Tract fallback)
+- `acs_health_ins_employer_only_rate` (`FLOAT64` • *Census Demographics & Socioeconomic*): P: Civilian noninstitutionalized population with employer-based health insurance only / civilian_noninstitutionalized_pop (ACS B27010_(004+020+036+053) / B27010_001E, Block Group w/ Tract fallback)
+- `acs_health_ins_medicaid_means_tested_rate` (`FLOAT64` • *Census Demographics & Socioeconomic*): P: Civilian noninstitutionalized population with Medicaid or Medicare+Medicaid coverage / civilian_noninstitutionalized_pop (ACS B27010_(007+013+023+029+039+046+062) / B27010_001E, Block Group w/ Tract fallback)
+- `acs_health_ins_medicare_rate` (`FLOAT64` • *Census Demographics & Socioeconomic*): P: Civilian noninstitutionalized population with Medicare coverage (alone or combined) / civilian_noninstitutionalized_pop (ACS B27010_(006+012+013+022+028+029+038+044+045+046+055+060+061+062) / B27010_001E, Block Group w/ Tract fallback)
+- `acs_heating_fuel_electricity_rate` (`FLOAT64` • *Census Demographics & Socioeconomic*): P: Occupied housing units heated primarily by electricity / occupied_housing_units (ACS B25040_004E / B25040_001E, Block Group w/ Tract fallback)
+- `acs_heating_fuel_oil_kerosene_rate` (`FLOAT64` • *Census Demographics & Socioeconomic*): P: Occupied housing units heated primarily by fuel oil or kerosene / occupied_housing_units (ACS B25040_005E / B25040_001E, Block Group w/ Tract fallback)
+- `acs_heating_fuel_propane_rate` (`FLOAT64` • *Census Demographics & Socioeconomic*): P: Occupied housing units heated primarily by bottled, tank, or LP gas / occupied_housing_units (ACS B25040_003E / B25040_001E, Block Group w/ Tract fallback)
+- `acs_heating_fuel_solar_rate` (`FLOAT64` • *Census Demographics & Socioeconomic*): P: Occupied housing units heated primarily by solar energy / occupied_housing_units (ACS B25040_008E / B25040_001E, Block Group w/ Tract fallback)
+- `acs_heating_fuel_utility_gas_rate` (`FLOAT64` • *Census Demographics & Socioeconomic*): P: Occupied housing units heated primarily by utility gas / occupied_housing_units (ACS B25040_002E / B25040_001E, Block Group w/ Tract fallback)
+- `acs_heating_fuel_wood_rate` (`FLOAT64` • *Census Demographics & Socioeconomic*): P: Occupied housing units heated primarily by wood / occupied_housing_units (ACS B25040_007E / B25040_001E, Block Group w/ Tract fallback)
+- `acs_housing_built_2000_to_2009_rate` (`FLOAT64` • *Census Demographics & Socioeconomic*): P: housing_built_2000_to_2009 / housing_units (ACS B25034_004E / B25034_001E, Block Group w/ Tract fallback)
+- `acs_housing_built_2010_to_2019_rate` (`FLOAT64` • *Census Demographics & Socioeconomic*): P: housing_built_2010_to_2019 / housing_units (ACS B25034_003E / B25034_001E, Block Group w/ Tract fallback)
+- `acs_housing_built_2020_or_later_rate` (`FLOAT64` • *Census Demographics & Socioeconomic*): P: housing_built_2020_or_later / housing_units (ACS B25034_002E / B25034_001E, Block Group w/ Tract fallback)
+- `acs_no_computer_rate` (`FLOAT64` • *Census Demographics & Socioeconomic*): P: Households with no computing device / households (ACS B28001_011E / B28001_001E, Block Group w/ Tract fallback)
+- `acs_no_internet_access_rate` (`FLOAT64` • *Census Demographics & Socioeconomic*): P: Households with no internet access / households (ACS B28002_013E / B28002_001E, Block Group w/ Tract fallback)
+- `acs_satellite_internet_rate` (`FLOAT64` • *Census Demographics & Socioeconomic*): P: Households with satellite internet service / households (ACS B28002_009E / B28002_001E, Block Group w/ Tract fallback)
+- `acs_smartphone_only_device_rate` (`FLOAT64` • *Census Demographics & Socioeconomic*): P: Households with a smartphone and no other computing device / households (ACS B28001_006E / B28001_001E, Block Group w/ Tract fallback)
+- `acs_smartphone_rate` (`FLOAT64` • *Census Demographics & Socioeconomic*): P: Households with a smartphone / households (ACS B28001_005E / B28001_001E, Block Group w/ Tract fallback)
+- `acs_uninsured_pop_rate` (`FLOAT64` • *Census Demographics & Socioeconomic*): P: Civilian noninstitutionalized population with no health insurance coverage / civilian_noninstitutionalized_pop (ACS B27010_(017+033+050+066) / B27010_001E, Block Group w/ Tract fallback)
+- `acs_veteran_pop_rate` (`FLOAT64` • *Census Demographics & Socioeconomic*): P: Civilian veterans aged 18+ / civilian_pop_18_over (ACS B21001_002E / B21001_001E, Block Group w/ Tract fallback)
+
+### 🔄 Modified Attributes (1)
+- `behavioral_propensities` (*Media & Behavioral*): updated description
+
+### 🗑️ Removed Attributes (2)
+- `acs_housing_built_2000_to_2004_rate` (*Census Demographics & Socioeconomic*)
+- `acs_housing_built_2005_or_later_rate` (*Census Demographics & Socioeconomic*)
+
+## 🚀 What's New in v1.6.5.0
+
+### 1. Nationwide Language Preference & Privacy-Governed Cultural Demographics
+- **Primary Home Language (`language_preference` • `STRING`)**: Added nationwide predicted primary home language preference across all 50 U.S. states in *Demographics & Household*.
+- **Governed Sensitive Demographic Attributes (`race`, `cultural_affinity`, `cultural_affinity_group` • `STRING`)**: Introduced three new sensitive attributes spanning 8 race/ethnicity categories, 148 cultural affinities, and 16 macro cultural regions. These fields are **automatically masked in 21 states** with sensitive personal information (SPI) restrictions and available exclusively for compliant, governance-approved use cases.
+
+### 2. Expanded 2020–2024 Neighborhood Socioeconomic Signals (31 New Attributes)
+- **Digital Connectivity & Devices (9 attributes)**: Broadband adoption, fixed cable/fiber/DSL, cellular-only, satellite, no internet access, desktop/laptop ownership, smartphone ownership, smartphone-only households, and no-computer households.
+- **Bachelor's Degree Fields of Study (6 attributes)**: Share of degree holders in STEM, Health & Science-Related Fields, Business, Education, Psychology & Social Sciences, and Arts & Humanities.
+- **Home Heating & Energy Mix (6 attributes)**: Occupied homes heated primarily by electricity, utility gas, propane, fuel oil/kerosene, wood, or solar energy.
+- **Health Insurance Coverage (5 attributes)**: Employer-only, direct-purchase-only, Medicare, Medicaid/means-tested coverage, and uninsured population rates.
+- **Updated Housing Construction Decades (3 attributes)**: Homes built **2000–2009**, **2010–2019**, and **2020 or later**, replacing the retired *2000–2004* and *2005 or later* brackets.
+- **Population Benchmarks (2 attributes)**: Foreign-born population share and civilian veteran (18+) population share.
+
+---
+
+## 🛠️ Graph & Platform Improvements
+
+- **Infinite Vectors Recalibration (5×12×36 Taxonomy)**: Recalibrated consumer embeddings and Infinite Vectors assignments across the updated graph while preserving the published hierarchy of **5 macro-dimensions**, **12 lifestyle groups**, and **36 consumer personas**.
+- **Updated Neighborhood Demographic Baselines**: Refreshed foundational geographic and community baselines to the latest 2020 decennial and 2020–2024 five-year community estimates for sharper regional calibration.
+
+---
+
+## 🛡️ Data Quality & Outlier Sanitization
+
+- **Young-Adult Household Housing De-Biasing**: Corrected homeownership bleed for young adults residing in a parent's household so co-residing adults retain accurate single-family dwelling context without inheriting parental homeownership status.
+- **Sparse & Rural Neighborhood Calibration**: Improved local amenity scoring in low-density and rural areas using adaptive catchments and neutral zero-venue handling to prevent inflated neighborhood attribution.
+- **Healthcare Provider Evidence Hygiene**: Removed non-empirical synthetic Medicaid provider attributes and updated telehealth verification labeling to rely strictly on empirically supported licensing and utilization sources.
+
+---
+*Maintained by **Finn** (<finn@infiniteaudience.ai>) • Infinite Audience*
+
+---
+
 ## [Infinite Audience Graph v1.5.4.0] - November 25, 2026
 
 **Release Tag:** `iag-v1.5.4.0` | **Vintage:** November 2026
