@@ -15,7 +15,6 @@ Legacy providers collapse diverse communities into coarse top-level labels. Orig
 ### What Is New in v1.1
 - **Optional `dob` Input (14th Column):** Accepts full dates (`YYYY-MM-DD`, `MM/DD/YYYY`) or bare 4-digit birth years (`YYYY`) to refine spoken language proficiency and generational heritage priors while remaining 100% backwards-compatible when omitted.
 - **Language Proficiency Tier (`language_proficiency_tier`):** Adds a four-value Title Case classification (`English Only`, `English-Dominant Bilingual`, `Non-English Dominant Bilingual`, `Limited English Proficiency`) on first-party processor exports.
-- **Calibrated Macro Race Confidence (`race_confidence`):** Returns a standalone calibrated probability score (`0.0` to `1.0`) for the assigned federal OMB macro `race` category.
 - **Gated Secondary Affinity (`cultural_affinity_secondary`):** Suppresses low-evidence or redundant runner-ups so downstream teams only see meaningful dual-heritage signals.
 - **Expanded Language & Regional Coverage:** Adds `Haitian Creole` (57 cleared commercial languages across 67 modeled languages), expands geographic boundary coverage to all 50 states including Alaska and Hawaii, adds 11 standardized religious heritage categories (including `Mormon`), and improves disambiguation for married surnames, regional sub-origins, and multi-syllable East Asian given names.
 
@@ -59,7 +58,7 @@ Origen accepts 12 core input columns plus optional `full_name` (13th) and option
 
 ### What Signals Produce Results
 
-Every combination returns a scored row (the engine never drops rows), with `confidence_score` and `race_confidence` scaling automatically based on which signals were present:
+Every combination returns a scored row (the engine never drops rows), with `confidence_score` scaling automatically based on which signals were present:
 
 | Signal Combination | What Happens | Relative Confidence |
 | :--- | :--- | :---: |
@@ -67,7 +66,7 @@ Every combination returns a scored row (the engine never drops rows), with `conf
 | **Name + `zip` (or `city` + `state` alone)** | Resolves to the ZIP centroid and combines with name priors. | **High** |
 | **Name only (`first_name` + `last_name`, or `full_name`)** | Skips geography cleanly and scores from name priors alone (optional `middle_name` strengthens disambiguation). | **Moderate** |
 | **Location only (`point`, coordinates, address + `zip`, or `zip`)** | Scores from the neighborhood demographic and commercial venue profile alone (no individual name signal). | **Lower** |
-| **No name and no resolvable location** | Does not error; returns national baseline with `confidence_score = 0.0500` and `race_confidence = 0.0500` so callers can filter out unscorable rows cleanly. | **Floor (`0.05`)** |
+| **No name and no resolvable location** | Does not error; returns national baseline with `confidence_score = 0.0500` so callers can filter out unscorable rows cleanly. | **Floor (`0.05`)** |
 
 ### Output Fields (`output_record`)
 
@@ -75,7 +74,6 @@ Every combination returns a scored row (the engine never drops rows), with `conf
 | :--- | :--- | :--- |
 | `row_id` | `string` | Caller correlation identifier echoed unchanged. |
 | `race` | `string` | Assigned federal OMB macro category (`White`, `Black`, `Hispanic`, `Asian`, `AIAN`, `NHPI`, `Two or More Races`, `Other`). |
-| `race_confidence` | `number` | Calibrated probability estimate (`0.0` to `1.0`) for the assigned macro `race` category (`0.05` floor on unscorable rows). |
 | `cultural_affinity_group` | `string` | Macro cultural group across the 16 heritage categories. |
 | `cultural_affinity` | `string` | Primary cultural affinity prediction (across 123 commercial affinities / 148 origins). |
 | `cultural_affinity_secondary` | `string` | Gated secondary ranked affinity candidate when independent runner-up evidence clears the threshold; otherwise `null`. |

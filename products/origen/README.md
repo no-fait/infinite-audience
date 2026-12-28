@@ -13,7 +13,7 @@ Official public specification, machine-readable schemas, taxonomy catalog, and r
 
 - **Beyond Coarse Buckets:** Resolves **123** commercially substantial cultural affinities across **16** macro cultural groups (with **148** modeled origins) instead of broad monolithic labels.
 - **Linguistic & Proficiency Intelligence:** Combines calibrated name intelligence with 50-state neighborhood demographic and commercial context (such as cultural restaurants, bakeries, and specialty grocers) plus **57** cleared preferred spoken languages (**67** modeled, including `Haitian Creole`) and **4** spoken English proficiency tiers.
-- **Calibrated Confidence & Optional Age Context:** Returns `race_confidence`, gated `cultural_affinity_secondary`, and supports an optional `dob` input (full date or bare 4-digit birth year) without breaking existing schemas.
+- **Gated Runner-Up & Optional Age Context:** Returns gated `cultural_affinity_secondary` and supports an optional `dob` input (full date or bare 4-digit birth year) without breaking existing schemas.
 - **First-Party Processor Scope:** Scores customer-supplied records under customer authorization while respecting all state privacy laws and customer opt-out/deletion workflows. Third-party audience distribution, automated state suppression, and privacy-safe neighborhood cohorts live in the **[Infinite Audience Graph](../infinite-audience-graph/README.md)**.
 - **Works Within the Platform:** API endpoints, asynchronous batch execution, authentication, and agent transport are governed independently by the **[Infinite Audience Platform](../infinite-audience-platform/README.md)**.
 
@@ -44,7 +44,7 @@ Official public specification, machine-readable schemas, taxonomy catalog, and r
 ## Downloadable Assets & Schemas
 
 Every release publishes machine-readable assets attached to GitHub Releases:
-- [`origen_contract_v1.1.json`](origen_contract_v1.1.json): JSON Schema documenting accepted input fields (including optional `dob`) and 13 enriched output fields.
+- [`origen_contract_v1.1.json`](origen_contract_v1.1.json): JSON Schema documenting accepted input fields (including optional `dob`) and 12 enriched output fields.
 - [`origen_taxonomy_v1.1.json`](origen_taxonomy_v1.1.json): Complete machine-readable catalog of the 16 macro cultural groups, 123 cultural affinities, 57 cleared languages, 4 proficiency tiers, and 11 religion categories.
 - [`SPECIFICATION.md`](SPECIFICATION.md): Standalone v1.1 specification export.
 
