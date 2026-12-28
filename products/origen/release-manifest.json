@@ -1,12 +1,12 @@
 {
-  "version": "1.0",
+  "version": "1.1",
   "source_repository": "no-fait/data-products",
-  "source_revision": "d4a8e1e279da58dff5e051788c6f7b7fe826ea31",
+  "source_revision": "833f3a2cdbb3d015465a9b1d24896b472f6cec09",
   "files": {
-    "SPECIFICATION.md": "d274533b80cb4178767203632b752de5636d29b691df80f9d01179ab3bb3104a",
-    "origen_contract_v1.0.json": "195292d64b97817b18e9640a986cb2a1d1b0ab2590d62d1e86ea16a922e3dcd4",
-    "origen_taxonomy_v1.0.json": "413eb331c5b342ab43aad1671b32f53a4ab46040af4d37ff8dba27bcb69f91c6",
-    "releases/origen-v1.0.md": "f64c035cc97a1f0b21bfde0bdf6d0a7c120ec9eba7ff043517cbb9423419eb05",
+    "SPECIFICATION.md": "3630134c65a0ae9c44920ba9a20a41661e77ab02aa82908ebfe1848090ae73cc",
+    "origen_contract_v1.1.json": "8b2feaa141b1654b2712d981d116eed76dcaa84e16d0aa2c086b6368b12038cb",
+    "origen_taxonomy_v1.1.json": "6a0d9f587f579bfec3d5f9044bb215f84746ee9c8b8f17acfc8621c1162cb294",
+    "releases/origen-v1.1.md": "b85863cb59307e0255a7a5eda6b6d377c87e6bef51ae142ca499338b16669079",
     "verify-origen-release.py": "2d311d38af8f155a875b929fd65b8aca2f7b71a2da5f3edead5db9f94b02ce6e"
   }
 }
