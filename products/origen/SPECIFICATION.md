@@ -1,23 +1,30 @@
-# Origen by Infinite Audience: Specification (v1.0)
+# Origen by Infinite Audience: Specification (v1.1)
 
-**Product Specification:** v1.0 Baseline (independent of Platform API and Graph versions; the [Infinite Audience Platform](../infinite-audience-platform/README.md) OpenAPI contract governs API requests and responses)  
-**Release Tag:** `origen-v1.0`  
+**Product Specification:** v1.1 (independent of Platform API and Graph versions; the [Infinite Audience Platform](../infinite-audience-platform/README.md) OpenAPI contract governs API requests and responses)  
+**Release Tag:** `origen-v1.1`  
 **Product Directory:** `products/origen/`  
 
 ---
 
 ## 1. Overview & Capabilities
 
-**Origen by Infinite Audience** is a standalone first-party cultural affinity and preferred language data processor built for compliant multicultural marketing, customer experience personalization, and localized creative activation.
+**Origen by Infinite Audience** is a standalone first-party cultural affinity and preferred spoken language data processor built for compliant multicultural marketing, customer experience personalization, and localized creative activation.
 
-Legacy providers collapse diverse communities into coarse top-level labels. Origen combines name intelligence with neighborhood demographic and commercial context (such as cultural restaurants, bakeries, and specialty grocers) to return calibrated primary and secondary cultural affinities, preferred spoken language, and transparent confidence scores.
+Legacy providers collapse diverse communities into coarse top-level labels. Origen combines calibrated name intelligence with neighborhood demographic and commercial context (such as cultural restaurants, bakeries, and specialty grocers) to return primary and gated secondary cultural affinities, preferred spoken language, spoken English proficiency tier, and transparent confidence scores.
+
+### What Is New in v1.1
+- **Optional `dob` Input (14th Column):** Accepts full dates (`YYYY-MM-DD`, `MM/DD/YYYY`) or bare 4-digit birth years (`YYYY`) to refine spoken language proficiency and generational heritage priors while remaining 100% backwards-compatible when omitted.
+- **Language Proficiency Tier (`language_proficiency_tier`):** Adds a four-value Title Case classification (`English Only`, `English-Dominant Bilingual`, `Non-English Dominant Bilingual`, `Limited English Proficiency`) on first-party processor exports.
+- **Gated Secondary Affinity (`cultural_affinity_secondary`):** Suppresses low-evidence or redundant runner-ups so downstream teams only see meaningful dual-heritage signals.
+- **Expanded Language & Regional Coverage:** Adds `Haitian Creole` (57 cleared commercial languages across 67 modeled languages), expands geographic boundary coverage to all 50 states including Alaska and Hawaii, adds 11 standardized religious heritage categories (including `Mormon`), and improves disambiguation for married surnames, regional sub-origins, and multi-syllable East Asian given names.
 
 ### Modeling Scale & Signal Depth
-- **225K+** scored name and linguistic signals across global naming traditions
-- **8M+** U.S. micro-neighborhood profiles
+- **280K+** scored name and linguistic signals across global naming traditions
+- **26M+** multi-resolution U.S. micro-neighborhood profiles covering all 50 states (including Alaska and Hawaii)
 - **100+** cultural commercial venue categories supporting local enclave context
 - **123** commercially substantial cultural affinities across **16** macro cultural groups (**148** modeled origins)
-- **50+** preferred spoken languages (**56** cleared named languages across **66** modeled languages)
+- **57** cleared preferred spoken languages across **67** modeled languages
+- **4** standardized spoken English proficiency tiers
 
 ---
 
@@ -25,11 +32,12 @@ Legacy providers collapse diverse communities into coarse top-level labels. Orig
 
 ### Input Fields (`input_record`)
 
-Origen accepts 12 core input columns plus an optional 13th `full_name` column, resolving geography and names deterministically:
+Origen accepts 12 core input columns plus optional `full_name` (13th) and optional `dob` (14th), resolving geography and names deterministically:
 1. **`point`** (Tier 1 location): Used directly when a pre-geocoded geospatial point is provided (skips street geocoding).
 2. **`latitude` + `longitude`** (Tier 2 location): Converted directly when valid coordinates are supplied (ignoring `(0, 0)` and out-of-range values).
 3. **Street Address (`address_1`, `address_2`, `city`, `state`, `zip`)** (Tier 3 location): Resolves rooftop or ZIP-level context when coordinates are omitted, falling back cleanly to primary `city` + `state` when `zip` is missing.
 4. **Name Precedence (`first_name` / `last_name` -> `full_name`)**: Explicit `first_name` and `last_name` always take precedence. When both are blank or omitted and `full_name` is provided, Origen parses `full_name` automatically (including `"Last, First Middle"`, honorifics like `Dr.` / `Mrs.`, suffixes like `Jr.` / `III`, and compound surnames). Retained maiden middle names and hyphenated surnames are evaluated directly during scoring.
+5. **Optional Age Context (`dob`)**: When supplied, birth year refines language proficiency tier and generational heritage calibration. Sentinel dates (such as `1900-01-01`) and blank values are ignored cleanly with zero scoring penalty.
 
 | Field | Description |
 | :--- | :--- |
@@ -45,7 +53,8 @@ Origen accepts 12 core input columns plus an optional 13th `full_name` column, r
 | `first_name` | Given name. Normalized automatically across common spelling and punctuation variants. |
 | `middle_name` | Middle name, initial, or retained maiden surname used to strengthen disambiguation between overlapping heritage signals. |
 | `last_name` | Family surname. Compound and hyphenated surnames are supported. |
-| `full_name` | Unparsed full name (optional 13th input column). Parsed automatically when both `first_name` and `last_name` are omitted (supporting `"Last, First Middle"`, honorifics, suffixes, and compound surnames). |
+| `full_name` | Optional 13th input column. Parsed automatically when both `first_name` and `last_name` are omitted. |
+| `dob` | Optional 14th input column. Full date (`YYYY-MM-DD`, `MM/DD/YYYY`) or bare 4-digit birth year (`YYYY`). |
 
 ### What Signals Produce Results
 
@@ -67,19 +76,20 @@ Every combination returns a scored row (the engine never drops rows), with `conf
 | `race` | `string` | Assigned federal OMB macro category (`White`, `Black`, `Hispanic`, `Asian`, `AIAN`, `NHPI`, `Two or More Races`, `Other`). |
 | `cultural_affinity_group` | `string` | Macro cultural group across the 16 heritage categories. |
 | `cultural_affinity` | `string` | Primary cultural affinity prediction (across 123 commercial affinities / 148 origins). |
-| `cultural_affinity_secondary` | `string` | Secondary ranked affinity candidate when secondary evidence is present. |
+| `cultural_affinity_secondary` | `string` | Gated secondary ranked affinity candidate when independent runner-up evidence clears the threshold; otherwise `null`. |
 | `country_of_origin` | `string` | Heritage country or territory corresponding to the primary affinity. |
-| `language` | `string` | Preferred spoken language (`56` cleared commercial languages across `66` modeled languages). |
-| `religion` | `string` | Predicted religious heritage affinity returned uniformly within customer-authorized first-party processor exports. |
-| `top1_prob` | `number` | Estimated likelihood (`0.0` to `1.0`) that the primary `cultural_affinity` is the best match (for example, `0.78` = 78% likelihood). |
-| `top2_prob` | `number` | Estimated likelihood (`0.0` to `1.0`) for the runner-up `cultural_affinity_secondary`. Useful alongside `top1_prob` to tell a clear winner from a close call. |
-| `confidence_score` | `number` | Overall reliability score (`0.0` to `1.0`) for filtering and ranking records, reflecting how complete the input was, how strongly the #1 pick leads #2, and whether name and neighborhood signals agreed. |
+| `language` | `string` | Preferred spoken language (`57` cleared commercial languages across `67` modeled languages, including `Haitian Creole`). |
+| `language_proficiency_tier` | `string` | Four-tier English proficiency classification: `English Only`, `English-Dominant Bilingual`, `Non-English Dominant Bilingual`, or `Limited English Proficiency`. |
+| `religion` | `string` | Predicted religious heritage affinity across 11 standardized categories (including `Mormon`) returned uniformly within customer-authorized first-party processor exports. |
+| `top1_prob` | `number` | Estimated likelihood (`0.0` to `1.0`) that the primary `cultural_affinity` is the best match. |
+| `top2_prob` | `number` | Estimated likelihood (`0.0` to `1.0`) for the gated runner-up `cultural_affinity_secondary` (`0.0` when suppressed). |
+| `confidence_score` | `number` | Overall reliability score (`0.0` to `1.0`) for filtering and ranking records, reflecting input completeness, top-1 margin, and signal agreement. |
 
 ---
 
 ## 3. Cultural Affinity & Language Taxonomy
 
-All 16 macro cultural groups and 123 commercially substantial cultural affinities (plus 56 cleared preferred languages) are enumerated in [`origen_taxonomy_v1.0.json`](origen_taxonomy_v1.0.json).
+All 16 macro cultural groups, 123 commercially substantial cultural affinities, 57 cleared preferred languages, 4 spoken English proficiency tiers, and 11 religion categories are enumerated in [`origen_taxonomy_v1.1.json`](origen_taxonomy_v1.1.json).
 
 | Group # | Macro Cultural Group | Commercial Affinities |
 | :---: | :--- | :---: |
@@ -104,13 +114,13 @@ All 16 macro cultural groups and 123 commercially substantial cultural affinitie
 
 ## 4. Platform Integration & Delivery
 
-Origen v1.0 runs natively within the **[Infinite Audience Platform](../infinite-audience-platform/README.md)**. Request transport, asynchronous file batch execution, MCP tool schemas, authentication, and endpoints are governed independently by the [Infinite Audience Platform OpenAPI specification](../infinite-audience-platform/openapi.yaml) and [Platform Documentation](https://docs.infiniteaudience.ai/).
+Origen v1.1 runs natively within the **[Infinite Audience Platform](../infinite-audience-platform/README.md)**. Request transport, asynchronous file batch execution, MCP tool schemas, authentication, and endpoints are governed independently by the [Infinite Audience Platform OpenAPI specification](../infinite-audience-platform/openapi.yaml) and [Platform Documentation](https://docs.infiniteaudience.ai/).
 
 ---
 
 ## 5. Privacy & Data Processor Governance
 
-- **First-Party Data Processor Scope:** Origen v1.0 operates strictly as a first-party data processor, scoring customer-supplied records under customer instruction and authorization.
+- **First-Party Data Processor Scope:** Origen v1.1 operates strictly as a first-party data processor, scoring customer-supplied records under customer instruction and authorization.
 - **State Privacy Law Compliance:** We respect all state privacy laws covering sensitive personal information (SPI) and support customer opt-out, suppression, and deletion workflows.
 - **Third-Party Audiences & Ad-Platform Neighborhood Cohorts:** For third-party graph distribution, automated state-level suppression, and advertising-platform-compliant aggregated neighborhood affinities, see **[Infinite Audience Graph](../infinite-audience-graph/README.md)**.
 

@@ -1,0 +1,233 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Origen by Infinite Audience Input and Output Contract",
+  "version": "1.1",
+  "type": "object",
+  "description": "Public first-party data processor contract covering the 12 core input signals plus optional full_name and optional dob (full date or bare 4-digit birth year), and 12 structured cultural affinity, linguistic preference, proficiency tier, race, religious heritage affinity, and certainty fields returned per record.",
+  "input_record": {
+    "type": "object",
+    "additionalProperties": true,
+    "required": [
+      "row_id"
+    ],
+    "properties": {
+      "row_id": {
+        "type": "string",
+        "minLength": 1,
+        "description": "Required caller correlation identifier, returned unchanged so outputs join cleanly back to source records."
+      },
+      "point": {
+        "type": [
+          "string",
+          "object",
+          "null"
+        ],
+        "description": "Optional pre-geocoded WGS84 geospatial point (highest location precedence; bypasses street geocoding when provided)."
+      },
+      "latitude": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "minimum": -90,
+        "maximum": 90,
+        "description": "Optional WGS84 latitude (used alongside longitude as Tier 2 location precedence when point is omitted)."
+      },
+      "longitude": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "minimum": -180,
+        "maximum": 180,
+        "description": "Optional WGS84 longitude (used alongside latitude as Tier 2 location precedence when point is omitted; (0, 0) is ignored)."
+      },
+      "address_1": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Street address line used for Tier 3 neighborhood demographic and commercial context resolution. Pair with zip (or city and state) to geocode reliably."
+      },
+      "address_2": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Optional apartment, unit, or suite line."
+      },
+      "city": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "City name (used with state as fallback when zip is omitted)."
+      },
+      "state": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Two-letter U.S. state abbreviation (for example, FL, TX, NY). Used for Tier 3 address normalization and city/state fallback geolocation."
+      },
+      "zip": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "5-digit U.S. ZIP code (normalized automatically across standard ZIP and ZIP+4 formats)."
+      },
+      "first_name": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Given name. Normalized automatically across spelling variants and punctuation."
+      },
+      "middle_name": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Optional middle name, initial, or retained maiden surname used to strengthen disambiguation."
+      },
+      "last_name": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Family surname. Compound and positionally weighted hyphenated surnames are supported."
+      },
+      "full_name": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Optional unparsed full name string (13th optional input column). Explicit first_name and last_name always take precedence; when both are blank or omitted, full_name is parsed automatically into given, middle, and family components."
+      },
+      "dob": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Optional date of birth or bare 4-digit birth year (14th optional input column). Accepts standard ISO dates (YYYY-MM-DD), common US slash formats (MM/DD/YYYY), or 4-digit years (YYYY). Sentinel placeholder dates are ignored safely. When omitted, scoring remains fully backwards-compatible using neighborhood and name priors alone."
+      }
+    }
+  },
+  "output_record": {
+    "type": "object",
+    "required": [
+      "row_id",
+      "race",
+      "cultural_affinity_group",
+      "cultural_affinity",
+      "country_of_origin",
+      "language",
+      "language_proficiency_tier",
+      "religion",
+      "top1_prob",
+      "top2_prob",
+      "confidence_score"
+    ],
+    "properties": {
+      "row_id": {
+        "type": "string",
+        "description": "Echoed caller correlation identifier."
+      },
+      "race": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "enum": [
+          "White",
+          "Black",
+          "Hispanic",
+          "Asian",
+          "AIAN",
+          "NHPI",
+          "Two or More Races",
+          "Other",
+          null
+        ],
+        "description": "Assigned federal OMB macro racial or ethnic category."
+      },
+      "cultural_affinity_group": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Assigned macro cultural group across 16 global heritage categories."
+      },
+      "cultural_affinity": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Primary predicted cultural affinity label."
+      },
+      "cultural_affinity_secondary": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Gated secondary ranked cultural affinity candidate. Returned only when independent runner-up evidence clears the confidence threshold and differs from the primary affinity; otherwise null."
+      },
+      "country_of_origin": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Mapped heritage country or territory aligned with the primary cultural affinity."
+      },
+      "language": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Predicted preferred spoken language (57 commercially substantial cleared languages across 67 modeled languages)."
+      },
+      "language_proficiency_tier": {
+        "type": "string",
+        "enum": [
+          "English Only",
+          "English-Dominant Bilingual",
+          "Non-English Dominant Bilingual",
+          "Limited English Proficiency"
+        ],
+        "description": "Four-tier spoken English proficiency and bilingualism classification estimated from language preference, neighborhood linguistic context, and optional birth year/age cohort."
+      },
+      "religion": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Predicted religious heritage affinity across 11 standardized categories (including Mormon/Latter-day Saint) returned uniformly within customer-authorized first-party processor exports."
+      },
+      "top1_prob": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "minimum": 0,
+        "maximum": 1,
+        "description": "Estimated likelihood (0.0 to 1.0) that the primary cultural_affinity is the best match."
+      },
+      "top2_prob": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "minimum": 0,
+        "maximum": 1,
+        "description": "Estimated likelihood (0.0 to 1.0) for the gated runner-up cultural_affinity_secondary (0.0 when no runner-up passes gating)."
+      },
+      "confidence_score": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 1,
+        "description": "Overall reliability score (0.0 to 1.0) for filtering and ranking records, reflecting input completeness, top-1 margin, and agreement between name and neighborhood signals."
+      }
+    }
+  }
+}
