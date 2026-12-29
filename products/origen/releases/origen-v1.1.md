@@ -9,7 +9,7 @@
 ### Release Highlights
 **Origen by Infinite Audience v1.1** upgrades accuracy, geographic completeness, linguistic depth, and calibration across the standalone first-party cultural affinity and preferred spoken language data processor.
 
-- **Optional `dob` Input (14th Column):** Accepts full dates (`YYYY-MM-DD`, `MM/DD/YYYY`) or bare 4-digit birth years (`YYYY`) to refine spoken language proficiency and generational heritage priors. Completely backwards-compatible when omitted; sentinel dates are ignored safely.
+- **Optional `dob` Input (14th Column):** Accepts full dates (`YYYY-MM-DD`, `MM/DD/YYYY`) or bare 4-digit birth years (`YYYY`) to refine spoken language proficiency and generational heritage priors. Sentinel dates are ignored safely.
 - **Spoken English Proficiency Tier (`language_proficiency_tier`):** Returns four self-documenting Title Case tiers (`English Only`, `English-Dominant Bilingual`, `Non-English Dominant Bilingual`, `Limited English Proficiency`) inside customer-authorized first-party processor exports.
 - **Gated Secondary Affinity (`cultural_affinity_secondary`):** Eliminates redundant and low-evidence runner-up predictions so callers see secondary affinities only when independent signal strength passes gating.
 - **Expanded Language, Geography & Religion Support:** Adds `Haitian Creole` (57 cleared commercial languages across 67 modeled languages), expands spatial coverage across Alaska and Hawaii, standardizes 11 religious heritage categories (including `Mormon`), and improves married-name, regional sub-origin, and multi-syllable East Asian name disambiguation.
